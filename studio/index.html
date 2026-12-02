@@ -495,6 +495,16 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   footer .footer-social svg{width:19px;height:19px;display:block;fill:currentColor}
   footer .dup-social{display:none!important}
 }
+/* nav fix: Apps modal (the old #innerpool anchor was a dead link) */
+.ip-modal{position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;background:rgba(9,7,5,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:1.2rem;overflow:auto}
+.ip-modal[hidden]{display:none}
+.ip-card{position:relative;display:grid;grid-template-columns:auto minmax(0,18rem);gap:2.2rem;align-items:center;max-width:44rem;color:#fff}
+.ip-card img{display:block;width:min(15rem,60vw);height:auto;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12)}
+.ip-copy h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1;margin:.2rem 0 .7rem;letter-spacing:.01em}
+.ip-copy p{color:rgba(255,255,255,.72)}
+.ip-copy .ip-soon{margin-top:1.1rem;display:inline-block;font-family:'Syncopate',sans-serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.55rem .9rem}
+.ip-x{position:absolute;top:-.4rem;right:-.4rem;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+@media (max-width:560px){.ip-card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.2rem}.ip-card img{width:min(12rem,52vw)}.ip-x{top:-3.2rem;right:0}}
 </style>
 </head>
 <body>
@@ -507,9 +517,9 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   <div class="nav-right">
     <div class="links" role="navigation" aria-label="Disciplines">
       <a href="#music" data-nav="music">Music</a>
-      <a href="#books" data-nav="books">Books</a>
-      <a href="#apps" data-nav="apps">Apps</a>
-      <a href="#movies" data-nav="movies">Movies</a>
+      <a href="https://www.amazon.com/Marvin-Stench-Zepp/dp/1540831094" target="_blank" rel="noopener noreferrer">Books</a>
+      <a href="#innerpool">Apps</a>
+      <a href="/wellwellwell">Movies</a>
       <a href="/smplfrks">NFTs</a>
       <a href="/windows">Windows</a>
     </div>
@@ -531,9 +541,9 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
 </nav>
 <div class="nav-drawer" id="nav-drawer" hidden>
   <a href="#music" data-nav="music">Music</a>
-  <a href="#books" data-nav="books">Books</a>
-  <a href="#apps" data-nav="apps">Apps</a>
-  <a href="#movies" data-nav="movies">Movies</a>
+  <a href="https://www.amazon.com/Marvin-Stench-Zepp/dp/1540831094" target="_blank" rel="noopener noreferrer">Books</a>
+  <a href="#innerpool">Apps</a>
+  <a href="/wellwellwell">Movies</a>
   <a href="/smplfrks">NFTs</a>
   <a href="/windows">Windows</a>
 </div>
@@ -542,7 +552,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
 <section class="room room--a" aria-label="The LOVEANDNATE studio">
   <div class="room-pan" tabindex="0" aria-label="The studio room. Swipe sideways to look around.">
   <div class="room-scene">
-    <img class="room-bg" src="/studio/assets/room/loft-owl-v7.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+    <img class="room-bg" src="/studio/assets/room/loft-owl-v10.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
     <div class="screen tv" data-quad="533,335 688,335 688,447 533,447" data-lazy-video data-skip-slow aria-hidden="true">
       <img class="poster" src="/wellwellwell/bg-poster.webp" alt="">
       <video muted loop playsinline preload="none" poster="/wellwellwell/bg-poster.webp"><source data-src="/wellwellwell/bg.mp4" type="video/mp4"></video><i class="crt"></i>
@@ -595,11 +605,11 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
     <p class="hint">Hover or tap anything in the room.</p>
   </div>
   <div class="room-list" role="navigation" aria-label="Everything in the room">
-    <div class="rl-music"><span class="n">01</span><b>Music</b><i>21 albums released in 24 hours</i>
+    <div class="rl-music"><span class="n">01</span><b>Music</b><i>25 albums · 21 released in 24 hours</i>
       <span class="streams"><span class="listen">Listen now</span>
       <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
       <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad3)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
-      <button type="button" class="rl-crate" data-crate="0">Browse all 21 albums</button></div>
+      <button type="button" class="rl-crate" data-crate="0">Browse all 25 albums</button></div>
     <a href="https://www.amazon.com/Marvin-Stench-Zepp/dp/1540831094"><span class="n">02</span><b>Books</b><i>Marvin Stench</i></a>
     <a href="#innerpool"><span class="n">03</span><b>Apps</b><i>Innerpool, coming soon</i></a>
     <a href="/wellwellwell"><span class="n">04</span><b>Movies</b><i>WELL WELL WELL</i></a>
@@ -608,13 +618,13 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   </div>
   <div class="crate" id="crate" role="dialog" aria-modal="true" aria-labelledby="crate-h" hidden>
     <div class="crate-head">
-      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">21 albums released in 24 hours</p></div>
+      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours</p></div>
       <span class="streams"><span class="listen">Listen now</span>
         <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
         <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad4)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
       <button type="button" class="crate-x" aria-label="Close the record crate">&times;</button>
     </div>
-    <ul class="crate-grid" aria-label="21 albums">
+    <ul class="crate-grid" aria-label="25 albums">
       <li><a href="https://open.spotify.com/album/6P7XSGb2csLxuqE1OQwTi3" target="_blank" rel="noopener noreferrer" aria-label="ARTACHE, listen on Spotify"><img data-src="/studio/assets/music/covers/artache.webp" alt="" width="480" height="480" decoding="async"><b>ARTACHE</b><i>Listen on Spotify ↗</i></a></li>
       <li><a href="https://open.spotify.com/album/0sgIXTm3MdWFRKTnh5KQWC" target="_blank" rel="noopener noreferrer" aria-label="AWAKE IN THE DREAM, listen on Spotify"><img data-src="/studio/assets/music/covers/awake-in-the-dream.webp" alt="" width="480" height="480" decoding="async"><b>AWAKE IN THE DREAM</b><i>Listen on Spotify ↗</i></a></li>
       <li><a href="https://open.spotify.com/album/18pmkrSvYYpSkzPsMpZZoU" target="_blank" rel="noopener noreferrer" aria-label="COMPUTER JAZZ, listen on Spotify"><img data-src="/studio/assets/music/covers/computer-jazz.webp" alt="" width="480" height="480" decoding="async"><b>COMPUTER JAZZ</b><i>Listen on Spotify ↗</i></a></li>
@@ -636,6 +646,10 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="THANK YOU, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/thank-you.webp" alt="" width="480" height="480" decoding="async"><b>THANK YOU</b><i>Listen on Spotify (artist page) ↗</i></a></li>
       <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="THE WALKMEN, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/the-walkmen.webp" alt="" width="480" height="480" decoding="async"><b>THE WALKMEN</b><i>Listen on Spotify (artist page) ↗</i></a></li>
       <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="TIMELESS, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/timeless.webp" alt="" width="480" height="480" decoding="async"><b>TIMELESS</b><i>Listen on Spotify (artist page) ↗</i></a></li>
+      <li><a href="https://music.apple.com/us/album/the-hole/1807059533" target="_blank" rel="noopener noreferrer" aria-label="THE HOLE, 2024, listen on Apple Music"><img data-src="/studio/assets/music/covers/the-hole.webp" alt="" width="480" height="480" decoding="async"><b>THE HOLE</b><i>2024 · Listen on Apple Music ↗</i></a></li>
+      <li><a href="https://open.spotify.com/album/35ojurNmUYwxtAww2S3SIb" target="_blank" rel="noopener noreferrer" aria-label="FOREVER NEVER AFTER, 2025, listen on Spotify"><img data-src="/studio/assets/music/covers/forever-never-after.webp" alt="" width="480" height="480" decoding="async"><b>FOREVER NEVER AFTER</b><i>2025 · Listen on Spotify ↗</i></a></li>
+      <li><a href="https://music.apple.com/us/album/smpl-frks/1809618879" target="_blank" rel="noopener noreferrer" aria-label="SMPL FRKS, 2025, listen on Apple Music"><img data-src="/studio/assets/music/covers/smpl-frks.webp" alt="" width="480" height="480" decoding="async"><b>SMPL FRKS</b><i>2025 · Listen on Apple Music ↗</i></a></li>
+      <li><a href="https://music.apple.com/us/album/behind-the-willow/1816809609" target="_blank" rel="noopener noreferrer" aria-label="BEHIND THE WILLOW, 2025, listen on Apple Music"><img data-src="/studio/assets/music/covers/behind-the-willow.webp" alt="" width="480" height="480" decoding="async"><b>BEHIND THE WILLOW</b><i>2025 · Listen on Apple Music ↗</i></a></li>
       </ul>
     <p class="crate-hint" aria-hidden="true">Swipe to flip through · Esc to close</p>
   </div>
@@ -898,6 +912,27 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
     });
     if(location.hash==='#music') open(0);
   }
+})();
+</script>
+<div class="ip-modal" id="innerpool" role="dialog" aria-modal="true" aria-labelledby="ip-h" hidden>
+  <div class="ip-card">
+    <button type="button" class="ip-x" aria-label="Close">&times;</button>
+    <img src="/studio/assets/room/innerpool-screen.webp" alt="The innerpool app: Where your quiet comes alive. Let the surface go still. Unwind, Focus." width="472" height="722" loading="lazy" decoding="async">
+    <div class="ip-copy"><p class="eyebrow">Apps</p><h2 id="ip-h">innerpool</h2><p>Where your quiet comes alive.</p><p class="ip-soon">Coming soon</p></div>
+  </div>
+</div>
+<script>
+/* nav fix: Apps opens the innerpool card (reachable as #apps / #innerpool from any page) */
+(function(){
+  const m=document.getElementById('innerpool'); if(!m) return; let opener=null;
+  function open(from){opener=from||document.activeElement;m.hidden=false;document.documentElement.style.overflow='hidden';m.querySelector('.ip-x').focus({preventScroll:true});
+    const nd=document.getElementById('nav-drawer'); if(nd){nd.setAttribute('hidden','');document.body.classList.remove('nav-open');const t=document.getElementById('nav-toggle');if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu')}}}
+  function close(){m.hidden=true;document.documentElement.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true});}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#innerpool"],a[href="/#innerpool"]'); if(!a||m.contains(a)) return; if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); e.stopImmediatePropagation(); open(a);},true);
+  m.querySelector('.ip-x').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.preventDefault();close();}});
+  if(location.hash==='#innerpool'||location.hash==='#apps') open(null);
 })();
 </script>
 </body>
