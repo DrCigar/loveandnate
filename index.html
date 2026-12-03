@@ -948,9 +948,9 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   try{ sessionStorage.setItem('lan-intro','1'); }catch(e){}
   var v=el.querySelector('video'), small=matchMedia('(max-width: 760px)').matches, done=false, timers=[];
   v.muted=true; v.setAttribute('muted',''); v.poster='/studio/assets/room/intro-poster.webp';
-  /* Full ~10s production intro at the source's native 1280x720 (no upscale): H.264 everywhere, AV1 where the browser can play it; mobile gets a 576x720 center crop. */
+  /* Full ~10s production intro at the source's native 1904x1072 (Grok Imagine 1080 HD, not upscaled): H.264 everywhere, AV1 where the browser can play it; mobile gets a 864x1072 center crop. */
   var tried=0, av1=false; try{ av1=v.canPlayType('video/mp4; codecs="av01.0.05M.08"')==='probably'; }catch(e){}
-  function src(){ return '/studio/assets/room/'+(small?'intro-m-576':'intro-hd-1280')+(av1?'-av1':'')+'.mp4'; }
+  function src(){ return '/studio/assets/room/'+(small?'intro-m-858':'intro-hd-1904')+(av1?'-av1':'')+'.mp4'; }
   v.src=src();
   var p=v.play(); if(p&&p.catch) p.catch(function(){});
   var ttl=el.querySelector('.intro-title'), started=false;
