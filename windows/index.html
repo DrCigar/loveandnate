@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://loveandnate.io/windows/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/windows/w/18.webp" type="image/webp">
+<link rel="preload" as="image" href="/windows/cut/18.webp" type="image/webp">
 <style>
 :root{--bg:#050506;--ink:#eceae4;--mute:#8a8780;--accent:#c9ced6;--copper:#b56a3a;--panel:#0d0d10;--line:#1a1a1e;--mat:#efece6;--red:#c4362b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -62,15 +62,7 @@ h1{font-family:'Syncopate',sans-serif;font-weight:400;font-size:clamp(2.3rem,6vw
 .meta-line .reddot i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(196,54,43,.6)}
 .cta{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;font-family:'Syncopate',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding:.95rem 1.4rem;border:1px solid rgba(201,206,214,.28);background:rgba(13,13,16,.5);backdrop-filter:blur(8px);transition:border-color .25s,background .25s}
 .cta:hover,.cta:focus-visible{border-color:var(--copper);background:rgba(181,106,58,.1)}
-.hero-figure{position:relative;display:flex;justify-content:center;align-items:center}
-.hero-figure .frame{position:relative;width:min(100%,500px);background:var(--mat);padding:clamp(.9rem,2vw,1.4rem);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-1.6deg);animation:sway 14s ease-in-out infinite}
-.hero-figure .frame img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.hero-figure .frame .sold{top:auto;bottom:-14px;right:-14px}
-.hero-figure .label{position:absolute;left:0;bottom:-2.6rem;font-family:'Syncopate',sans-serif;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-@keyframes sway{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-10px)}}
 
-.gallery{padding:4rem clamp(1rem,4vw,3.5rem) 6rem;border-top:1px solid var(--line)}
-.gallery{scroll-margin-top:5rem}
 .g-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem;margin-bottom:2.6rem}
 .g-head .num{font-family:'Syncopate',sans-serif;font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--copper)}
 .g-head h2{font-family:'Syncopate',sans-serif;font-weight:400;font-size:clamp(.95rem,1.4vw,1.15rem);letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
@@ -78,31 +70,9 @@ h1{font-family:'Syncopate',sans-serif;font-weight:400;font-size:clamp(2.3rem,6vw
 .deco-rule::before,.deco-rule::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(181,106,58,.55),rgba(201,206,214,.35),transparent)}
 .deco-rule i{width:5px;height:5px;border:1px solid rgba(181,106,58,.75);transform:rotate(45deg)}
 .g-head p{margin-top:.6rem;color:var(--mute);font-size:.95rem}
-.grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem 1.6rem;max-width:1400px;margin:0 auto}
-.card{min-width:0}
-.card-btn{position:relative;display:block;width:100%;appearance:none;border:0;background:none;padding:0;cursor:zoom-in;color:inherit}
-.mat{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:var(--mat);padding:9%;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 22px 44px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-.mat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 35%),linear-gradient(to top,rgba(0,0,0,.06),transparent 40%)}
-.mat img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
-.card-btn:hover .mat,.card-btn:focus-visible .mat{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(181,106,58,.5),0 30px 60px rgba(0,0,0,.65)}
-.card-btn:focus-visible{outline:none}
 .sold{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .7rem .42rem .5rem;background:rgba(5,5,6,.86);color:#fff;font-family:'Syncopate',sans-serif;font-weight:700;font-size:.5rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .sold i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(196,54,43,.7)}
-.cap{padding:1rem .15rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;border-top:0}
-.cap h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.3rem;line-height:1.15;color:var(--ink)}
-.cap p{flex:0 0 auto;font-family:'Syncopate',sans-serif;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.cap .sold-txt{color:#e2786e}
 
-dialog.lb{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;overflow:hidden}
-dialog.lb::backdrop{background:rgba(3,3,4,.94);backdrop-filter:blur(6px)}
-.lb-wrap{position:relative;width:100%;height:100%;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:3.6rem 4.5rem 1.4rem}
-.lb-stage{position:relative;min-height:0;height:100%;width:100%;display:flex;align-items:center;justify-content:center}
-.lb-mat{position:relative;background:var(--mat);padding:clamp(.7rem,2.2vmin,1.6rem);box-shadow:0 40px 100px rgba(0,0,0,.8);max-width:100%;max-height:100%;display:flex}
-.lb-mat img{display:block;max-width:calc(100vw - 12rem);max-height:calc(100dvh - 12rem);width:auto;height:auto;mix-blend-mode:multiply}
-.lb-mat .sold{top:auto;bottom:-12px;right:-12px}
-.lb-cap{padding-top:1.4rem;text-align:center}
-.lb-cap h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;line-height:1.1}
-.lb-cap p{margin-top:.35rem;font-family:'Syncopate',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .lb-btn{position:absolute;z-index:3;appearance:none;border:1px solid rgba(201,206,214,.22);background:rgba(13,13,16,.7);color:var(--ink);width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background .2s}
 .lb-btn:hover,.lb-btn:focus-visible{border-color:var(--copper);background:rgba(181,106,58,.15);outline:none}
 .lb-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -117,7 +87,6 @@ footer a:hover{color:var(--accent)}
 footer a.with-icon{display:inline-flex;align-items:center;gap:.4rem}
 footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 auto}
 
-@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:960px){
   nav .links{display:none}
   .nav-toggle{display:inline-flex}
@@ -130,14 +99,6 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
   .hero-copy{display:flex;flex-direction:column;align-items:center}
   .deck{margin-left:auto;margin-right:auto}
   .meta-line{justify-content:center}
-  .hero-figure .frame{width:min(78vw,420px)}
-  .hero-figure .label{left:50%;transform:translateX(-50%);white-space:nowrap}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.1rem}
-  .lb-wrap{padding:3.8rem 1rem 1.2rem}
-  .lb-mat img{max-width:calc(100vw - 3.4rem);max-height:calc(100dvh - 13rem)}
-  .lb-prev,.lb-next{top:auto;bottom:1rem;transform:none}
-  .lb-cap{padding:1.2rem 3.6rem 0}
-  .lb-cap p{line-height:1.7}
 }
 @media(max-width:560px){
   nav{min-height:3.9rem;padding:.85rem 1.1rem}
@@ -149,14 +110,6 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
   .nav-streams svg{width:16px;height:16px}
   .hero{padding:6.2rem 1.25rem 3.5rem}
   h1{letter-spacing:.14em;margin-right:-.14em}
-  .gallery{padding:3rem 1rem 4.5rem}
-  .grid{gap:1.5rem .8rem}
-  .mat{padding:7%}
-  .sold{top:8px;right:8px;padding:.32rem .5rem .32rem .4rem;font-size:.42rem;gap:.35rem}
-  .sold i{width:7px;height:7px}
-  .cap{flex-direction:column;align-items:flex-start;gap:.25rem;padding-top:.7rem}
-  .cap h3{font-size:1.08rem}
-  .cap p{font-size:.44rem}
   footer{padding-left:1.25rem;padding-right:1.25rem}
 }
 @media(max-width:380px){
@@ -168,7 +121,7 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
   .nav-logo{max-width:min(48vw,190px);height:42px}
   .nav-lockup{max-width:calc(100vw - 8.4rem)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-figure .frame{animation:none}.mat{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* polish: mobile socials */
 .footer-social{display:none}
 @media (max-width:760px){
@@ -181,6 +134,113 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
   footer .footer-social svg{width:19px;height:19px;display:block;fill:currentColor}
   footer .dup-social{display:none!important}
 }
+
+/* ===== GALLERY WALL (dec3) ===== */
+:root{--lamp:255,232,196}
+.hero{background:#0a0a0c url(/windows/wall.webp) 0 0/512px 512px repeat}
+.hero::before{background:
+  radial-gradient(ellipse 46% 60% at 73% 46%,rgba(var(--lamp),.16),transparent 66%),
+  radial-gradient(ellipse 130% 95% at 50% 40%,transparent 40%,rgba(0,0,0,.6) 100%),
+  linear-gradient(to top,var(--bg) 2%,transparent 36%)}
+.hero-figure{position:relative;display:flex;justify-content:center;align-items:center;padding:2.4rem 0 3.4rem}
+.hero-figure .hung{position:relative;display:block;width:min(100%,460px);appearance:none;border:0;background:none;padding:0;cursor:zoom-in;color:inherit}
+.hero-figure .hung img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7)) drop-shadow(0 16px 18px rgba(0,0,0,.55)) drop-shadow(0 44px 50px rgba(0,0,0,.55))}
+.hero-figure .hung .sold{top:auto;bottom:-12px;right:-12px}
+.hero-figure .label{position:absolute;left:50%;bottom:-3.1rem;transform:translateX(-50%);white-space:nowrap;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;letter-spacing:.01em;color:var(--accent);text-transform:none}
+.hung:focus-visible,.art:focus-visible{outline:1px solid rgba(var(--lamp),.6);outline-offset:10px}
+
+.wall{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--line);padding:5.4rem clamp(1rem,3vw,3rem) 0;scroll-margin-top:5rem;background:#0f0f11 url(/windows/wall.webp) 0 0/512px 512px repeat}
+.wall::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 75% 34% at 50% 0%,rgba(var(--lamp),.09),transparent 72%),
+  radial-gradient(ellipse 125% 80% at 50% 42%,transparent 42%,rgba(0,0,0,.66) 100%)}
+.wall .g-head{margin-bottom:1.2rem}
+.hang{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gy) var(--gx);max-width:2400px;margin:0 auto;padding:3.6rem 0 1rem;--s:18.2vw;--gx:3.6vw;--gy:5.4rem}
+.brk{display:none}
+.piece{position:relative;width:calc(var(--s)*var(--k));max-width:100%;display:flex;flex-direction:column;align-items:center}
+.piece.o0{top:-10px}.piece.o1{top:14px}.piece.o2{top:-4px}.piece.o3{top:18px}.piece.o4{top:-14px}
+.piece::before{content:"";position:absolute;z-index:-1;left:-45%;right:-45%;top:-30%;height:100%;pointer-events:none;background:radial-gradient(ellipse 50% 52% at 50% 42%,rgba(var(--lamp),.17),rgba(var(--lamp),.05) 56%,transparent 74%);opacity:.8;transition:opacity .5s}
+.piece:hover::before,.piece:focus-within::before{opacity:1}
+.art{position:relative;display:block;width:100%;aspect-ratio:var(--ar);appearance:none;border:0;background:none;padding:0;cursor:zoom-in;color:inherit}
+.art img{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s;filter:drop-shadow(0 1px 1px rgba(0,0,0,.75)) drop-shadow(0 12px 12px rgba(0,0,0,.55)) drop-shadow(0 30px 34px rgba(0,0,0,.5))}
+.art:hover img,.art:focus-visible img{transform:translateY(-4px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.75)) drop-shadow(0 18px 16px rgba(0,0,0,.55)) drop-shadow(0 42px 46px rgba(0,0,0,.5))}
+/* brass picture light + light wash */
+.art::before{content:"";position:absolute;z-index:2;left:50%;top:calc(-1.35rem - 5px);width:42%;height:calc(1.35rem + 5px);transform:translateX(-50%);pointer-events:none;background:
+  linear-gradient(#e0c78f,#7b6339) 0 0/100% 5px no-repeat,
+  linear-gradient(#5d4c2d,#5d4c2d) 50% 5px/2px 1.35rem no-repeat;border-radius:3px;filter:drop-shadow(0 0 9px rgba(var(--lamp),.75))}
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--lamp),.30),rgba(var(--lamp),.04) 58%,transparent);mix-blend-mode:soft-light}
+.art .sold{top:auto;bottom:-9px;right:-9px;z-index:3;padding:.34rem .55rem .34rem .42rem;font-size:.44rem;gap:.38rem}
+.art .sold i{width:7px;height:7px}
+.plaque{margin-top:1.7rem;text-align:center;width:max-content;max-width:min(17rem,88vw)}
+.plaque h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.24rem;line-height:1.15;color:var(--ink)}
+.plaque p{margin-top:.4rem;font-family:'Syncopate',sans-serif;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.plaque .sold-txt{color:#e2786e}
+.floor{position:relative;height:clamp(120px,13vw,200px);margin:3.4rem calc(-1*clamp(1rem,3vw,3rem)) 0;background:
+  radial-gradient(ellipse 60% 100% at 50% 0%,rgba(var(--lamp),.07),transparent 70%),
+  repeating-linear-gradient(90deg,transparent 0 238px,rgba(255,255,255,.028) 238px 240px),
+  linear-gradient(#0d0c0b,#040404);border-top:22px solid #1a1918;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 -18px 40px rgba(0,0,0,.55)}
+.floor::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 30%,transparent 70%,rgba(255,255,255,.035));border-bottom:1px solid #000}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;overflow:hidden}
+dialog.lb::backdrop{background:radial-gradient(ellipse 70% 60% at 50% 38%,rgba(var(--lamp),.11),transparent 72%),linear-gradient(rgba(4,4,5,.9),rgba(4,4,5,.94)),url(/windows/wall.webp) 0 0/512px 512px;backdrop-filter:blur(5px)}
+.lb-wrap{position:relative;width:100%;height:100%;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:3.8rem 5rem 1.4rem}
+.lb-stage{position:relative;min-height:0;height:100%;width:100%;display:flex;align-items:center;justify-content:center}
+.lb-mat{position:relative;display:flex;max-width:100%;max-height:100%}
+.lb-mat img{display:block;max-width:calc(100vw - 12rem);max-height:calc(100dvh - 13rem);width:auto;height:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7)) drop-shadow(0 28px 36px rgba(0,0,0,.75))}
+.lb-mat .sold{top:auto;bottom:-12px;right:-12px}
+.lb-mat::before{content:"";position:absolute;z-index:2;left:50%;top:calc(-1.5rem - 5px);width:36%;height:calc(1.5rem + 5px);transform:translateX(-50%);pointer-events:none;background:
+  linear-gradient(#e0c78f,#7b6339) 0 0/100% 5px no-repeat,
+  linear-gradient(#5d4c2d,#5d4c2d) 50% 5px/2px 1.5rem no-repeat;border-radius:3px;filter:drop-shadow(0 0 10px rgba(var(--lamp),.8))}
+.lb-cap{padding-top:1.5rem;text-align:center}
+.lb-cap h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;line-height:1.1}
+.lb-cap p{margin-top:.4rem;font-family:'Syncopate',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+@media(min-width:1181px) and (max-width:2099px){.brk-a{display:block;flex:0 0 100%;height:0;margin-top:calc(-1*var(--gy))}}
+@media(min-width:1900px){
+  .hero{padding-left:max(5rem,calc((100vw - 2000px)/2));padding-right:max(5rem,calc((100vw - 2000px)/2))}
+  h1{font-size:6.6rem}
+  .deck{font-size:2.3rem}
+  .eyebrow,.meta-line,.cta{font-size:.74rem}
+  .hero-figure .hung{width:min(100%,600px)}
+  .plaque h3{font-size:1.4rem}
+  .plaque p{font-size:.5rem}
+}
+@media(min-width:2100px){
+  .hang{--s:min(15vw,380px);--gx:min(3vw,76px);--gy:6.6rem}
+  .brk-b{display:block;flex:0 0 100%;height:0;margin-top:calc(-1*var(--gy))}
+}
+@media(min-width:961px) and (max-width:1180px){
+  .hang{--s:25vw;--gx:3vw;--gy:4.8rem}
+  .brk-c{display:block;flex:0 0 100%;height:0;margin-top:calc(-1*var(--gy))}
+}
+@media(min-width:761px) and (max-width:960px){
+  .hang{--s:33vw;--gx:3vw;--gy:4.4rem}
+  .brk-d{display:block;flex:0 0 100%;height:0;margin-top:calc(-1*var(--gy))}
+}
+@media(max-width:960px){
+  .hero-figure .hung{width:min(72vw,400px)}
+  .lb-wrap{padding:3.8rem 1rem 1.2rem}
+  .lb-mat img{max-width:calc(100vw - 3.4rem);max-height:calc(100dvh - 14rem)}
+  .lb-prev,.lb-next{top:auto;bottom:1rem;transform:none}
+  .lb-cap{padding:1.3rem 3.6rem 0}
+  .lb-cap p{line-height:1.7}
+}
+@media(max-width:760px){
+  .wall{padding-top:4rem}
+  .hang{flex-direction:column;flex-wrap:nowrap;--s:min(68vw,310px);--gy:4.4rem;padding-top:2.6rem}
+  .piece{max-width:84vw}
+  .piece.odd{top:0;left:-3vw}.piece.even{top:0;left:3vw}
+  .piece::before{left:-30%;right:-30%}
+  .plaque{margin-top:1.4rem}
+  .plaque h3{font-size:1.2rem}
+}
+@media(max-width:560px){
+  .hero-figure{padding:1.6rem 0 3.6rem}
+  .hero-figure .label{font-size:1.05rem}
+  .floor{margin-top:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){.art img{transition:none}.piece::before{transition:none}}
+
 </style>
 </head>
 <body>
@@ -234,176 +294,195 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
     <a class="cta" href="#gallery">View the sold-out gallery <span aria-hidden="true">↓</span></a>
   </div>
   <div class="hero-figure">
-    <button type="button" class="card-btn frame" data-i="17" aria-label="View The King Has Left The Planet Window larger">
-      <img src="/windows/w/18.webp" alt="The King Has Left The Planet Window, reverse painting on an antique window" width="1712" height="1800" fetchpriority="high">
+    <button type="button" class="hung" data-i="17" aria-label="View The King Has Left The Planet Window larger">
+      <img src="/windows/cut/18.webp" alt="The King Has Left The Planet Window, reverse painting on an antique window" width="1599" height="1703" fetchpriority="high">
       <span class="sold" aria-hidden="true"><i></i>Sold</span>
       <span class="label">The King Has Left The Planet Window</span>
     </button>
   </div>
 </header>
 
-<main class="gallery" id="gallery">
+<main class="wall" id="gallery">
   <header class="g-head">
     <span class="num">06</span>
     <h2>Sold-out gallery</h2>
     <span class="deco-rule" aria-hidden="true"><i></i></span>
   </header>
-  <ul class="grid">
-    <li class="card">
-      <button type="button" class="card-btn" data-i="0" aria-label="View Edward Window larger">
-        <span class="mat"><img src="/windows/t/01.webp" alt="Edward Window, reverse painting on an antique window" width="609" height="720" loading="eager" decoding="async"></span>
+  <ul class="hang">
+    <li class="piece o0 odd" style="--k:0.900;--ar:0.8096">
+      <button type="button" class="art" data-i="0" aria-label="View Edward Window larger">
+        <img src="/windows/cut/t/01.webp" alt="Edward Window, reverse painting on an antique window" width="729" height="900" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Edward Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Edward Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="1" aria-label="View ET Pow Wow Window larger">
-        <span class="mat"><img src="/windows/t/02.webp" alt="ET Pow Wow Window, reverse painting on an antique window" width="703" height="720" loading="eager" decoding="async"></span>
+    <li class="piece o1 even" style="--k:0.991;--ar:0.9827">
+      <button type="button" class="art" data-i="1" aria-label="View ET Pow Wow Window larger">
+        <img src="/windows/cut/t/02.webp" alt="ET Pow Wow Window, reverse painting on an antique window" width="884" height="900" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>ET Pow Wow Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>ET Pow Wow Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="2" aria-label="View Tom Window larger">
-        <span class="mat"><img src="/windows/t/03.webp" alt="Tom Window, reverse painting on an antique window" width="720" height="678" loading="eager" decoding="async"></span>
+    <li class="brk brk-d" aria-hidden="true"></li>
+    <li class="piece o2 odd" style="--k:1.045;--ar:1.0931">
+      <button type="button" class="art" data-i="2" aria-label="View Tom Window larger">
+        <img src="/windows/cut/t/03.webp" alt="Tom Window, reverse painting on an antique window" width="900" height="823" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Tom Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Tom Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="3" aria-label="View Icky Mouse Window larger">
-        <span class="mat"><img src="/windows/t/04.webp" alt="Icky Mouse Window, reverse painting on an antique window" width="720" height="662" loading="eager" decoding="async"></span>
+    <li class="brk brk-c" aria-hidden="true"></li>
+    <li class="piece o3 even" style="--k:1.045;--ar:1.0923">
+      <button type="button" class="art" data-i="3" aria-label="View Icky Mouse Window larger">
+        <img src="/windows/cut/t/04.webp" alt="Icky Mouse Window, reverse painting on an antique window" width="900" height="824" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Icky Mouse Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Icky Mouse Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="4" aria-label="View Tesla Window larger">
-        <span class="mat"><img src="/windows/t/05.webp" alt="Tesla Window, reverse painting on an antique window" width="720" height="407" loading="lazy" decoding="async"></span>
+    <li class="brk brk-a brk-b brk-d" aria-hidden="true"></li>
+    <li class="piece o4 odd" style="--k:1.365;--ar:1.8623">
+      <button type="button" class="art" data-i="4" aria-label="View Tesla Window larger">
+        <img src="/windows/cut/t/05.webp" alt="Tesla Window, reverse painting on an antique window" width="900" height="483" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Tesla Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Tesla Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="5" aria-label="View Morrison Door larger">
-        <span class="mat"><img src="/windows/t/06.webp" alt="Morrison Door, reverse painting on an antique window" width="342" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-c" aria-hidden="true"></li>
+    <li class="piece o0 even" style="--k:0.670;--ar:0.4493">
+      <button type="button" class="art" data-i="5" aria-label="View Morrison Door larger">
+        <img src="/windows/cut/t/06.webp" alt="Morrison Door, reverse painting on an antique window" width="404" height="900" loading="eager" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Morrison Door</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Morrison Door</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="6" aria-label="View The Big Cat larger">
-        <span class="mat"><img src="/windows/t/07.webp" alt="The Big Cat, reverse painting on an antique window" width="720" height="362" loading="lazy" decoding="async"></span>
+    <li class="brk brk-d" aria-hidden="true"></li>
+    <li class="piece o1 odd" style="--k:1.447;--ar:2.0939">
+      <button type="button" class="art" data-i="6" aria-label="View The Big Cat larger">
+        <img src="/windows/cut/t/07.webp" alt="The Big Cat, reverse painting on an antique window" width="900" height="430" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>The Big Cat</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>The Big Cat</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="7" aria-label="View Amy Window larger">
-        <span class="mat"><img src="/windows/t/08.webp" alt="Amy Window, reverse painting on an antique window" width="669" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-a brk-c" aria-hidden="true"></li>
+    <li class="piece o2 even" style="--k:0.976;--ar:0.9532">
+      <button type="button" class="art" data-i="7" aria-label="View Amy Window larger">
+        <img src="/windows/cut/t/08.webp" alt="Amy Window, reverse painting on an antique window" width="858" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Amy Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Amy Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="8" aria-label="View Lil Peep Window larger">
-        <span class="mat"><img src="/windows/t/09.webp" alt="Lil Peep Window, reverse painting on an antique window" width="624" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-b brk-d" aria-hidden="true"></li>
+    <li class="piece o3 odd" style="--k:0.933;--ar:0.8708">
+      <button type="button" class="art" data-i="8" aria-label="View Lil Peep Window larger">
+        <img src="/windows/cut/t/09.webp" alt="Lil Peep Window, reverse painting on an antique window" width="784" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Lil Peep Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Lil Peep Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="9" aria-label="View Chicago Window larger">
-        <span class="mat"><img src="/windows/t/10.webp" alt="Chicago Window, reverse painting on an antique window" width="720" height="532" loading="lazy" decoding="async"></span>
+    <li class="piece o4 even" style="--k:1.126;--ar:1.2681">
+      <button type="button" class="art" data-i="9" aria-label="View Chicago Window larger">
+        <img src="/windows/cut/t/10.webp" alt="Chicago Window, reverse painting on an antique window" width="900" height="710" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Chicago Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Chicago Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="10" aria-label="View Jack Window larger">
-        <span class="mat"><img src="/windows/t/11.webp" alt="Jack Window, reverse painting on an antique window" width="720" height="434" loading="lazy" decoding="async"></span>
+    <li class="brk brk-c brk-d" aria-hidden="true"></li>
+    <li class="piece o0 odd" style="--k:1.299;--ar:1.6876">
+      <button type="button" class="art" data-i="10" aria-label="View Jack Window larger">
+        <img src="/windows/cut/t/11.webp" alt="Jack Window, reverse painting on an antique window" width="900" height="533" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Jack Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Jack Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="11" aria-label="View Engineer 2 Window larger">
-        <span class="mat"><img src="/windows/t/12.webp" alt="Engineer 2 Window, reverse painting on an antique window" width="720" height="680" loading="lazy" decoding="async"></span>
+    <li class="brk brk-a" aria-hidden="true"></li>
+    <li class="piece o1 even" style="--k:1.044;--ar:1.0906">
+      <button type="button" class="art" data-i="11" aria-label="View Engineer 2 Window larger">
+        <img src="/windows/cut/t/12.webp" alt="Engineer 2 Window, reverse painting on an antique window" width="900" height="825" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Engineer 2 Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Engineer 2 Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="12" aria-label="View Custom Heritage Window larger">
-        <span class="mat"><img src="/windows/t/13.webp" alt="Custom Heritage Window, reverse painting on an antique window" width="657" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-b brk-d" aria-hidden="true"></li>
+    <li class="piece o2 odd" style="--k:0.948;--ar:0.8982">
+      <button type="button" class="art" data-i="12" aria-label="View Custom Heritage Window larger">
+        <img src="/windows/cut/t/13.webp" alt="Custom Heritage Window, reverse painting on an antique window" width="808" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Custom Heritage Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Custom Heritage Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="13" aria-label="View Owl Window larger">
-        <span class="mat"><img src="/windows/t/14.webp" alt="Owl Window, reverse painting on an antique window" width="720" height="609" loading="lazy" decoding="async"></span>
+    <li class="brk brk-c" aria-hidden="true"></li>
+    <li class="piece o3 even" style="--k:1.104;--ar:1.2192">
+      <button type="button" class="art" data-i="13" aria-label="View Owl Window larger">
+        <img src="/windows/cut/t/14.webp" alt="Owl Window, reverse painting on an antique window" width="900" height="738" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Owl Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Owl Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="14" aria-label="View Gaga Window larger">
-        <span class="mat"><img src="/windows/t/15.webp" alt="Gaga Window, reverse painting on an antique window" width="672" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-d" aria-hidden="true"></li>
+    <li class="piece o4 odd" style="--k:0.964;--ar:0.9300">
+      <button type="button" class="art" data-i="14" aria-label="View Gaga Window larger">
+        <img src="/windows/cut/t/15.webp" alt="Gaga Window, reverse painting on an antique window" width="837" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Gaga Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Gaga Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="15" aria-label="View Logo Window larger">
-        <span class="mat"><img src="/windows/t/16.webp" alt="Logo Window, reverse painting on an antique window" width="576" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-a" aria-hidden="true"></li>
+    <li class="piece o0 even" style="--k:0.892;--ar:0.7961">
+      <button type="button" class="art" data-i="15" aria-label="View Logo Window larger">
+        <img src="/windows/cut/t/16.webp" alt="Logo Window, reverse painting on an antique window" width="716" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Logo Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Logo Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="16" aria-label="View Engineer 1 Window larger">
-        <span class="mat"><img src="/windows/t/17.webp" alt="Engineer 1 Window, reverse painting on an antique window" width="509" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-c brk-d" aria-hidden="true"></li>
+    <li class="piece o1 odd" style="--k:0.832;--ar:0.6921">
+      <button type="button" class="art" data-i="16" aria-label="View Engineer 1 Window larger">
+        <img src="/windows/cut/t/17.webp" alt="Engineer 1 Window, reverse painting on an antique window" width="623" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Engineer 1 Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Engineer 1 Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="17" aria-label="View The King Has Left The Planet Window larger">
-        <span class="mat"><img src="/windows/t/18.webp" alt="The King Has Left The Planet Window, reverse painting on an antique window" width="685" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-b" aria-hidden="true"></li>
+    <li class="piece o2 even" style="--k:0.969;--ar:0.9389">
+      <button type="button" class="art" data-i="17" aria-label="View The King Has Left The Planet Window larger">
+        <img src="/windows/cut/t/18.webp" alt="The King Has Left The Planet Window, reverse painting on an antique window" width="845" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>The King Has Left The Planet Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>The King Has Left The Planet Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="18" aria-label="View Hendrix Window larger">
-        <span class="mat"><img src="/windows/t/19.webp" alt="Hendrix Window, reverse painting on an antique window" width="720" height="695" loading="lazy" decoding="async"></span>
+    <li class="brk brk-d" aria-hidden="true"></li>
+    <li class="piece o3 odd" style="--k:1.023;--ar:1.0463">
+      <button type="button" class="art" data-i="18" aria-label="View Hendrix Window larger">
+        <img src="/windows/cut/t/19.webp" alt="Hendrix Window, reverse painting on an antique window" width="900" height="860" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Hendrix Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Hendrix Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="19" aria-label="View Octopus Window larger">
-        <span class="mat"><img src="/windows/t/20.webp" alt="Octopus Window, reverse painting on an antique window" width="720" height="549" loading="lazy" decoding="async"></span>
+    <li class="brk brk-a brk-c" aria-hidden="true"></li>
+    <li class="piece o4 even" style="--k:1.167;--ar:1.3628">
+      <button type="button" class="art" data-i="19" aria-label="View Octopus Window larger">
+        <img src="/windows/cut/t/20.webp" alt="Octopus Window, reverse painting on an antique window" width="900" height="660" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Octopus Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Octopus Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="20" aria-label="View Post Window larger">
-        <span class="mat"><img src="/windows/t/21.webp" alt="Post Window, reverse painting on an antique window" width="665" height="720" loading="lazy" decoding="async"></span>
+    <li class="brk brk-d" aria-hidden="true"></li>
+    <li class="piece o0 odd" style="--k:0.957;--ar:0.9160">
+      <button type="button" class="art" data-i="20" aria-label="View Post Window larger">
+        <img src="/windows/cut/t/21.webp" alt="Post Window, reverse painting on an antique window" width="824" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Post Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Post Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
-    <li class="card">
-      <button type="button" class="card-btn" data-i="21" aria-label="View Custom Peanut Pie Window larger">
-        <span class="mat"><img src="/windows/t/22.webp" alt="Custom Peanut Pie Window, reverse painting on an antique window" width="684" height="720" loading="lazy" decoding="async"></span>
+    <li class="piece o1 even" style="--k:0.972;--ar:0.9447">
+      <button type="button" class="art" data-i="21" aria-label="View Custom Peanut Pie Window larger">
+        <img src="/windows/cut/t/22.webp" alt="Custom Peanut Pie Window, reverse painting on an antique window" width="850" height="900" loading="lazy" decoding="async">
         <span class="sold" aria-hidden="true"><i></i>Sold</span>
       </button>
-      <div class="cap"><h3>Custom Peanut Pie Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
+      <div class="plaque"><h3>Custom Peanut Pie Window</h3><p>One of one <span class="dot-sep">·</span> <span class="sold-txt">Sold</span></p></div>
     </li>
   </ul>
+  <div class="floor" aria-hidden="true"></div>
 </main>
 
 <dialog class="lb" id="lb" aria-label="Window viewer">
@@ -436,7 +515,7 @@ footer a.with-icon svg{width:.85rem;height:.85rem;fill:currentColor;flex:0 0 aut
   toggle.addEventListener('click',function(){setOpen(!document.body.classList.contains('nav-open'));});
   drawer.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
 
-  var P=[{"t": "Edward Window", "f": "/windows/w/01.webp", "w": 1522, "h": 1800}, {"t": "ET Pow Wow Window", "f": "/windows/w/02.webp", "w": 1757, "h": 1800}, {"t": "Tom Window", "f": "/windows/w/03.webp", "w": 1800, "h": 1696}, {"t": "Icky Mouse Window", "f": "/windows/w/04.webp", "w": 1800, "h": 1654}, {"t": "Tesla Window", "f": "/windows/w/05.webp", "w": 1800, "h": 1018}, {"t": "Morrison Door", "f": "/windows/w/06.webp", "w": 855, "h": 1800}, {"t": "The Big Cat", "f": "/windows/w/07.webp", "w": 1800, "h": 905}, {"t": "Amy Window", "f": "/windows/w/08.webp", "w": 1672, "h": 1800}, {"t": "Lil Peep Window", "f": "/windows/w/09.webp", "w": 1560, "h": 1800}, {"t": "Chicago Window", "f": "/windows/w/10.webp", "w": 1800, "h": 1329}, {"t": "Jack Window", "f": "/windows/w/11.webp", "w": 1800, "h": 1084}, {"t": "Engineer 2 Window", "f": "/windows/w/12.webp", "w": 1800, "h": 1700}, {"t": "Custom Heritage Window", "f": "/windows/w/13.webp", "w": 1643, "h": 1800}, {"t": "Owl Window", "f": "/windows/w/14.webp", "w": 1800, "h": 1522}, {"t": "Gaga Window", "f": "/windows/w/15.webp", "w": 1679, "h": 1800}, {"t": "Logo Window", "f": "/windows/w/16.webp", "w": 1440, "h": 1800}, {"t": "Engineer 1 Window", "f": "/windows/w/17.webp", "w": 1272, "h": 1800}, {"t": "The King Has Left The Planet Window", "f": "/windows/w/18.webp", "w": 1712, "h": 1800}, {"t": "Hendrix Window", "f": "/windows/w/19.webp", "w": 1800, "h": 1737}, {"t": "Octopus Window", "f": "/windows/w/20.webp", "w": 1800, "h": 1373}, {"t": "Post Window", "f": "/windows/w/21.webp", "w": 1662, "h": 1800}, {"t": "Custom Peanut Pie Window", "f": "/windows/w/22.webp", "w": 1709, "h": 1800}];
+  var P=[{"t": "Edward Window", "f": "/windows/cut/01.webp", "w": 1373, "h": 1696}, {"t": "ET Pow Wow Window", "f": "/windows/cut/02.webp", "w": 1651, "h": 1680}, {"t": "Tom Window", "f": "/windows/cut/03.webp", "w": 1715, "h": 1569}, {"t": "Icky Mouse Window", "f": "/windows/cut/04.webp", "w": 1716, "h": 1571}, {"t": "Tesla Window", "f": "/windows/cut/05.webp", "w": 1717, "h": 922}, {"t": "Morrison Door", "f": "/windows/cut/06.webp", "w": 771, "h": 1716}, {"t": "The Big Cat", "f": "/windows/cut/07.webp", "w": 1717, "h": 820}, {"t": "Amy Window", "f": "/windows/cut/08.webp", "w": 1588, "h": 1666}, {"t": "Lil Peep Window", "f": "/windows/cut/09.webp", "w": 1476, "h": 1695}, {"t": "Chicago Window", "f": "/windows/cut/10.webp", "w": 1561, "h": 1231}, {"t": "Jack Window", "f": "/windows/cut/11.webp", "w": 1669, "h": 989}, {"t": "Engineer 2 Window", "f": "/windows/cut/12.webp", "w": 1709, "h": 1567}, {"t": "Custom Heritage Window", "f": "/windows/cut/13.webp", "w": 1509, "h": 1680}, {"t": "Owl Window", "f": "/windows/cut/14.webp", "w": 1702, "h": 1396}, {"t": "Gaga Window", "f": "/windows/cut/15.webp", "w": 1594, "h": 1714}, {"t": "Logo Window", "f": "/windows/cut/16.webp", "w": 1335, "h": 1677}, {"t": "Engineer 1 Window", "f": "/windows/cut/17.webp", "w": 1187, "h": 1715}, {"t": "The King Has Left The Planet Window", "f": "/windows/cut/18.webp", "w": 1599, "h": 1703}, {"t": "Hendrix Window", "f": "/windows/cut/19.webp", "w": 1696, "h": 1621}, {"t": "Octopus Window", "f": "/windows/cut/20.webp", "w": 1713, "h": 1257}, {"t": "Post Window", "f": "/windows/cut/21.webp", "w": 1571, "h": 1715}, {"t": "Custom Peanut Pie Window", "f": "/windows/cut/22.webp", "w": 1607, "h": 1701}];
   var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),ttl=document.getElementById('lb-title'),cnt=document.getElementById('lb-count'),cur=0,opener=null;
   function show(i){cur=(i+P.length)%P.length;var p=P[cur];img.src=p.f;img.width=p.w;img.height=p.h;img.alt=p.t+', reverse painting on an antique window';ttl.textContent=p.t;cnt.textContent=String(cur+1).padStart(2,'0')+' / '+P.length;
     [cur-1,cur+1].forEach(function(j){var q=P[(j+P.length)%P.length];var im=new Image();im.src=q.f;});}
