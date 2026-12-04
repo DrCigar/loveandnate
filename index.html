@@ -439,11 +439,72 @@ body{padding-bottom:8.5rem}
 .crate-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,40vw),1fr));gap:1.6rem 1.3rem}
 .crate-grid a{display:block;color:inherit;text-decoration:none;border-radius:6px;outline:none}
 .crate-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#17120d;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transition:transform .3s,box-shadow .3s}
-.crate-grid a:hover img,.crate-grid a:focus-visible img{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 2px rgba(var(--glow),.8)}
+.crate-grid .rec:hover img,.crate-grid .rec:focus-visible img{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 2px rgba(var(--glow),.8)}
 .crate-grid b{display:block;margin-top:.7rem;font-family:'Syncopate',sans-serif;font-weight:400;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
 .crate-grid i{display:block;margin-top:.25rem;font-style:normal;font-size:.78rem;color:rgba(255,255,255,.6)}
 .crate-hint{display:none}
 html.crate-open{overflow:hidden}
+/* playable crate: pull a record, play a preview */
+.crate-grid .rec{display:block;width:100%;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;text-align:left;text-decoration:none;border-radius:6px;outline:none;cursor:pointer}
+.crate-grid .rec:focus-visible b{color:rgb(var(--glow))}
+.crate-grid .rec i{color:rgba(255,255,255,.68)}
+.crate-grid button.rec i{color:rgba(255,255,255,.5)}
+.crate-stage{position:fixed;inset:0;z-index:2001;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 45%,rgba(var(--glow),.12),transparent 62%),rgba(9,7,5,.975);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;overflow:auto;overscroll-behavior:contain;opacity:0;transition:opacity .25s ease}
+.crate-stage.on{opacity:1}
+.crate-stage[hidden]{display:none}
+.stage-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:clamp(.8rem,2.4vw,2rem) clamp(1rem,2.4vw,2rem) 0}
+.stage-back{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font-family:'Syncopate',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.stage-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.stage-back:hover,.stage-back:focus-visible,.stage-x:hover,.stage-x:focus-visible,.stage-nav button:hover,.stage-nav button:focus-visible,.stage-links a:hover,.stage-links a:focus-visible{border-color:rgba(var(--glow),.8);outline:none;box-shadow:0 0 0 3px rgba(var(--glow),.25)}
+.stage-body{--sl:min(32vw,58vh);flex:1;display:grid;grid-template-columns:auto minmax(0,480px);justify-content:center;align-items:center;gap:clamp(2rem,6vw,6.5rem);padding:1rem clamp(1rem,4vw,4rem) 3rem}
+.pull{position:relative;width:calc(var(--sl)*1.46);height:var(--sl)}
+.pull .sleeve{position:absolute;left:0;top:0;width:var(--sl);height:var(--sl);object-fit:cover;border-radius:3px;z-index:2;background:#17120d;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+.vinyl{position:absolute;z-index:1;left:calc(var(--sl)*.03);top:calc(var(--sl)*.02);width:calc(var(--sl)*.96);height:calc(var(--sl)*.96);transform:translate(var(--vx,0),var(--vy,0));transition:transform 1s cubic-bezier(.2,.8,.2,1) .32s;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.pull.out .vinyl{--vx:calc(var(--sl)*.46)}
+.disc{position:relative;width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),conic-gradient(from 25deg,#0c0c0e,#2c2c31 9%,#0c0c0e 18%,#0c0c0e 50%,#2c2c31 59%,#0c0c0e 68%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06);will-change:transform}
+.pull.out .disc{animation:spin 5.5s linear 1.4s infinite}
+.vlabel{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:#2a211a var(--cover) center/cover no-repeat;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+.vlabel::after{content:"";position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#0b0907;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck .eyebrow{margin:0 0 .6rem}
+.stage-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1;margin:0;outline:none;overflow-wrap:anywhere}
+.stage-meta{margin:.6rem 0 1.3rem;color:rgba(255,255,255,.65);font-size:.9rem;min-height:1.2em}
+.player{position:relative;min-height:152px;border-radius:12px;background:#181818 linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent) 0 0/200% 100% no-repeat;animation:shim 1.6s linear infinite}
+.player.ready,.player.soon{animation:none;background-color:transparent}
+.player iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;color-scheme:normal}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.player.soon{display:flex;flex-direction:column;justify-content:center;gap:.4rem;min-height:0;padding:1.3rem 1.4rem;border:1px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.03)}
+.player.soon b{font-family:'Syncopate',sans-serif;font-weight:400;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.player.soon span{color:rgba(255,255,255,.68);font-size:.88rem}
+.stage-note[hidden]{display:none}
+.stage-note{margin:.7rem 0 0;color:rgba(255,255,255,.5);font-size:.76rem}
+.stage-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.stage-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font-size:.82rem}
+.stage-links a.sp-btn{border-color:rgba(29,185,84,.7);background:rgba(29,185,84,.12)}
+.stage-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1)}
+.stage-nav button{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:rgba(255,255,255,.85);font:inherit;font-size:.8rem;cursor:pointer}
+.deck>*{animation:deckin .6s cubic-bezier(.2,.8,.2,1) both}
+.deck>:nth-child(2){animation-delay:.08s}.deck>:nth-child(3){animation-delay:.12s}.deck>:nth-child(4){animation-delay:.2s}.deck>:nth-child(5){animation-delay:.24s}.deck>:nth-child(6){animation-delay:.3s}.deck>:nth-child(7){animation-delay:.36s}
+@keyframes deckin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .stage-body{--sl:min(52vw,31vh);grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:1.1rem;padding:.6rem 1.25rem 2.5rem}
+  .pull{width:var(--sl);height:calc(var(--sl)*1.4)}
+  .pull .sleeve{top:calc(var(--sl)*.4)}
+  .vinyl{left:calc(var(--sl)*.02);top:calc(var(--sl)*.42)}
+  .pull.out .vinyl{--vx:0;--vy:calc(var(--sl)*-.4)}
+  .deck{width:100%}
+  .stage-title{font-size:2.1rem}
+  .stage-meta{margin-bottom:1rem}
+  .stage-nav button{padding:0 .8rem;font-size:.76rem}
+}
+@media (max-height:640px) and (min-width:761px){.stage-body{--sl:min(30vw,50vh)}}
+@media (prefers-reduced-motion:reduce){
+  .crate-stage{transition:none}
+  .vinyl{transition:none}
+  .pull.out .disc{animation:none}
+  .deck>*{animation:none}
+  .player{animation:none}
+}
 .room-list .rl-crate{grid-column:2/4;justify-self:start;margin-top:.6rem;padding:.55rem .9rem;border-radius:999px;border:1px solid rgba(var(--glow),.5);background:rgba(var(--glow),.08);color:#fff;font:inherit;font-size:.8rem;cursor:pointer}
 @media (max-width:760px){
   .crate{padding:1rem 0 1.2rem}
@@ -583,27 +644,27 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
     </div>
     <div class="screen phone" data-quad="1152,590 1198,599 1150,622 1099,611" aria-hidden="true"><img src="/studio/assets/room/innerpool-screen.webp" alt=""></div>
     <div class="shelf-tag" style="left:75.000%;top:2.639%;width:20.391%;height:6.111%" aria-hidden="true"><span class="tag"><b>Music</b><i>21 albums</i></span></div>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/6P7XSGb2csLxuqE1OQwTi3" target="_blank" rel="noopener noreferrer" data-crate="0" style="left:75.156%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: ARTACHE. Open the record crate"><span class="tag" aria-hidden="true"><b>ARTACHE</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/0sgIXTm3MdWFRKTnh5KQWC" target="_blank" rel="noopener noreferrer" data-crate="1" style="left:77.201%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: AWAKE IN THE DREAM. Open the record crate"><span class="tag" aria-hidden="true"><b>AWAKE IN THE DREAM</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/18pmkrSvYYpSkzPsMpZZoU" target="_blank" rel="noopener noreferrer" data-crate="2" style="left:79.245%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: COMPUTER JAZZ. Open the record crate"><span class="tag" aria-hidden="true"><b>COMPUTER JAZZ</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/3evzNRWBMlKgxlAxL4K9Hr" target="_blank" rel="noopener noreferrer" data-crate="3" style="left:81.289%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: DOORS. Open the record crate"><span class="tag" aria-hidden="true"><b>DOORS</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/079MYECZNpcwkR0xR3Geqb" target="_blank" rel="noopener noreferrer" data-crate="4" style="left:83.333%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: ECHOS IN THE VEIL. Open the record crate"><span class="tag" aria-hidden="true"><b>ECHOS IN THE VEIL</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1ftVmPtlEDGg7uHdp3EnwA" target="_blank" rel="noopener noreferrer" data-crate="5" style="left:85.378%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: EVERY STAR BURNING. Open the record crate"><span class="tag" aria-hidden="true"><b>EVERY STAR BURNING</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/7DRKx17yDXTL2Wohp3fcUM" target="_blank" rel="noopener noreferrer" data-crate="6" style="left:87.422%;top:2.917%;width:7.812%;height:13.889%" aria-label="Music: GLASS FACE. Open the record crate"><span class="tag" aria-hidden="true"><b>GLASS FACE</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1Xk0lbQtPn28UodkeUQqZn" target="_blank" rel="noopener noreferrer" data-crate="7" style="left:75.156%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: HUMAN THOUGHTS. Open the record crate"><span class="tag" aria-hidden="true"><b>HUMAN THOUGHTS</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="8" style="left:77.201%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: KIDNAPPING THE REAPER. Open the record crate"><span class="tag" aria-hidden="true"><b>KIDNAPPING THE REAPER</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1AVdlexeqEPjqseBBa7QRc" target="_blank" rel="noopener noreferrer" data-crate="9" style="left:79.245%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: LOST IN THE LABYRINTH. Open the record crate"><span class="tag" aria-hidden="true"><b>LOST IN THE LABYRINTH</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1zquRmWVOy12xBSkQUCmL7" target="_blank" rel="noopener noreferrer" data-crate="10" style="left:81.289%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MCCLUMPHA PARK. Open the record crate"><span class="tag" aria-hidden="true"><b>MCCLUMPHA PARK</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="11" style="left:83.333%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MONICA&#x27;S DINER. Open the record crate"><span class="tag" aria-hidden="true"><b>MONICA&#x27;S DINER</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="12" style="left:85.378%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MONOLITH. Open the record crate"><span class="tag" aria-hidden="true"><b>MONOLITH</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1fc97y48I5FVSTeUeaHu9W" target="_blank" rel="noopener noreferrer" data-crate="13" style="left:87.422%;top:20.556%;width:7.812%;height:13.889%" aria-label="Music: MOTOR CITY REAPER. Open the record crate"><span class="tag" aria-hidden="true"><b>MOTOR CITY REAPER</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="14" style="left:75.156%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: OUT OF MY MIND. Open the record crate"><span class="tag" aria-hidden="true"><b>OUT OF MY MIND</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="15" style="left:77.201%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: OVERLOAD. Open the record crate"><span class="tag" aria-hidden="true"><b>OVERLOAD</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1nfJG8Im4fKQMwJSH6fJrd" target="_blank" rel="noopener noreferrer" data-crate="16" style="left:79.245%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: ROBOT ROAD. Open the record crate"><span class="tag" aria-hidden="true"><b>ROBOT ROAD</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="17" style="left:81.289%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: STORM IS ALMOST OVER. Open the record crate"><span class="tag" aria-hidden="true"><b>STORM IS ALMOST OVER</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="18" style="left:83.333%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: THANK YOU. Open the record crate"><span class="tag" aria-hidden="true"><b>THANK YOU</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="19" style="left:85.378%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: THE WALKMEN. Open the record crate"><span class="tag" aria-hidden="true"><b>THE WALKMEN</b><i>Open the record crate</i></span></a>
-    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="20" style="left:87.422%;top:37.500%;width:7.812%;height:13.889%" aria-label="Music: TIMELESS. Open the record crate"><span class="tag" aria-hidden="true"><b>TIMELESS</b><i>Open the record crate</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/6P7XSGb2csLxuqE1OQwTi3" target="_blank" rel="noopener noreferrer" data-crate="0" style="left:75.156%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: ARTACHE. Pull the record out"><span class="tag" aria-hidden="true"><b>ARTACHE</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/0sgIXTm3MdWFRKTnh5KQWC" target="_blank" rel="noopener noreferrer" data-crate="1" style="left:77.201%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: AWAKE IN THE DREAM. Pull the record out"><span class="tag" aria-hidden="true"><b>AWAKE IN THE DREAM</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/18pmkrSvYYpSkzPsMpZZoU" target="_blank" rel="noopener noreferrer" data-crate="2" style="left:79.245%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: COMPUTER JAZZ. Pull the record out"><span class="tag" aria-hidden="true"><b>COMPUTER JAZZ</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/3evzNRWBMlKgxlAxL4K9Hr" target="_blank" rel="noopener noreferrer" data-crate="3" style="left:81.289%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: DOORS. Pull the record out"><span class="tag" aria-hidden="true"><b>DOORS</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/079MYECZNpcwkR0xR3Geqb" target="_blank" rel="noopener noreferrer" data-crate="4" style="left:83.333%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: ECHOS IN THE VEIL. Pull the record out"><span class="tag" aria-hidden="true"><b>ECHOS IN THE VEIL</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1ftVmPtlEDGg7uHdp3EnwA" target="_blank" rel="noopener noreferrer" data-crate="5" style="left:85.378%;top:2.917%;width:2.044%;height:13.889%" aria-label="Music: EVERY STAR BURNING. Pull the record out"><span class="tag" aria-hidden="true"><b>EVERY STAR BURNING</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/7DRKx17yDXTL2Wohp3fcUM" target="_blank" rel="noopener noreferrer" data-crate="6" style="left:87.422%;top:2.917%;width:7.812%;height:13.889%" aria-label="Music: GLASS FACE. Pull the record out"><span class="tag" aria-hidden="true"><b>GLASS FACE</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1Xk0lbQtPn28UodkeUQqZn" target="_blank" rel="noopener noreferrer" data-crate="7" style="left:75.156%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: HUMAN THOUGHTS. Pull the record out"><span class="tag" aria-hidden="true"><b>HUMAN THOUGHTS</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="8" style="left:77.201%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: KIDNAPPING THE REAPER. Pull the record out"><span class="tag" aria-hidden="true"><b>KIDNAPPING THE REAPER</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1AVdlexeqEPjqseBBa7QRc" target="_blank" rel="noopener noreferrer" data-crate="9" style="left:79.245%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: LOST IN THE LABYRINTH. Pull the record out"><span class="tag" aria-hidden="true"><b>LOST IN THE LABYRINTH</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1zquRmWVOy12xBSkQUCmL7" target="_blank" rel="noopener noreferrer" data-crate="10" style="left:81.289%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MCCLUMPHA PARK. Pull the record out"><span class="tag" aria-hidden="true"><b>MCCLUMPHA PARK</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="11" style="left:83.333%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MONICA&#x27;S DINER. Pull the record out"><span class="tag" aria-hidden="true"><b>MONICA&#x27;S DINER</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="12" style="left:85.378%;top:20.556%;width:2.044%;height:13.889%" aria-label="Music: MONOLITH. Pull the record out"><span class="tag" aria-hidden="true"><b>MONOLITH</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1fc97y48I5FVSTeUeaHu9W" target="_blank" rel="noopener noreferrer" data-crate="13" style="left:87.422%;top:20.556%;width:7.812%;height:13.889%" aria-label="Music: MOTOR CITY REAPER. Pull the record out"><span class="tag" aria-hidden="true"><b>MOTOR CITY REAPER</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="14" style="left:75.156%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: OUT OF MY MIND. Pull the record out"><span class="tag" aria-hidden="true"><b>OUT OF MY MIND</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="15" style="left:77.201%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: OVERLOAD. Pull the record out"><span class="tag" aria-hidden="true"><b>OVERLOAD</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/album/1nfJG8Im4fKQMwJSH6fJrd" target="_blank" rel="noopener noreferrer" data-crate="16" style="left:79.245%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: ROBOT ROAD. Pull the record out"><span class="tag" aria-hidden="true"><b>ROBOT ROAD</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="17" style="left:81.289%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: STORM IS ALMOST OVER. Pull the record out"><span class="tag" aria-hidden="true"><b>STORM IS ALMOST OVER</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="18" style="left:83.333%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: THANK YOU. Pull the record out"><span class="tag" aria-hidden="true"><b>THANK YOU</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="19" style="left:85.378%;top:37.500%;width:2.044%;height:13.889%" aria-label="Music: THE WALKMEN. Pull the record out"><span class="tag" aria-hidden="true"><b>THE WALKMEN</b><i>Pull the record out</i></span></a>
+    <a class="hot hot-album is-music tag-below" href="#music" data-crate="20" style="left:87.422%;top:37.500%;width:7.812%;height:13.889%" aria-label="Music: TIMELESS. Pull the record out"><span class="tag" aria-hidden="true"><b>TIMELESS</b><i>Pull the record out</i></span></a>
     <div class="lava-glow" style="left:34.969%;top:51.856%;width:2.250%;height:10.844%" aria-hidden="true"></div><div class="lava-halo" style="left:29.331%;top:41.244%;width:13.525%;height:34.911%" aria-hidden="true"></div>
     <a class="hot hot-guitar is-music" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="0" style="left:6.256%;top:15.600%;width:11.247%;height:49.403%" aria-label="Music: silver Stratocaster. Open the record crate"><span class="tag" aria-hidden="true"><b>Music</b><i>Silver Strat · open the record crate</i></span></a>
     <a class="hot hot-helmet" href="/transmission" style="left:69.219%;top:58.178%;width:11.250%;height:21.544%" aria-label="The LOVEANDNATE helmet. Incoming transmission: open the origin story"><span class="tag" aria-hidden="true"><b>▚ INCOMING TRANSMISSION</b><i>signal source: unknown</i></span></a>
@@ -651,33 +712,52 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       <button type="button" class="crate-x" aria-label="Close the record crate">&times;</button>
     </div>
     <ul class="crate-grid" aria-label="25 albums">
-      <li><a href="https://open.spotify.com/album/6P7XSGb2csLxuqE1OQwTi3" target="_blank" rel="noopener noreferrer" aria-label="ARTACHE, listen on Spotify"><img data-src="/studio/assets/music/covers/artache.webp" alt="" width="480" height="480" decoding="async"><b>ARTACHE</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/0sgIXTm3MdWFRKTnh5KQWC" target="_blank" rel="noopener noreferrer" aria-label="AWAKE IN THE DREAM, listen on Spotify"><img data-src="/studio/assets/music/covers/awake-in-the-dream.webp" alt="" width="480" height="480" decoding="async"><b>AWAKE IN THE DREAM</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/18pmkrSvYYpSkzPsMpZZoU" target="_blank" rel="noopener noreferrer" aria-label="COMPUTER JAZZ, listen on Spotify"><img data-src="/studio/assets/music/covers/computer-jazz.webp" alt="" width="480" height="480" decoding="async"><b>COMPUTER JAZZ</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/3evzNRWBMlKgxlAxL4K9Hr" target="_blank" rel="noopener noreferrer" aria-label="DOORS, listen on Spotify"><img data-src="/studio/assets/music/covers/doors.webp" alt="" width="480" height="480" decoding="async"><b>DOORS</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/079MYECZNpcwkR0xR3Geqb" target="_blank" rel="noopener noreferrer" aria-label="ECHOS IN THE VEIL, listen on Spotify"><img data-src="/studio/assets/music/covers/echos-in-the-veil.webp" alt="" width="480" height="480" decoding="async"><b>ECHOS IN THE VEIL</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1ftVmPtlEDGg7uHdp3EnwA" target="_blank" rel="noopener noreferrer" aria-label="EVERY STAR BURNING, listen on Spotify"><img data-src="/studio/assets/music/covers/every-star-burning.webp" alt="" width="480" height="480" decoding="async"><b>EVERY STAR BURNING</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/7DRKx17yDXTL2Wohp3fcUM" target="_blank" rel="noopener noreferrer" aria-label="GLASS FACE, listen on Spotify"><img data-src="/studio/assets/music/covers/glass-face.webp" alt="" width="480" height="480" decoding="async"><b>GLASS FACE</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1Xk0lbQtPn28UodkeUQqZn" target="_blank" rel="noopener noreferrer" aria-label="HUMAN THOUGHTS, listen on Spotify"><img data-src="/studio/assets/music/covers/human-thoughts.webp" alt="" width="480" height="480" decoding="async"><b>HUMAN THOUGHTS</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="KIDNAPPING THE REAPER, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/kidnapping-the-reaper.webp" alt="" width="480" height="480" decoding="async"><b>KIDNAPPING THE REAPER</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1AVdlexeqEPjqseBBa7QRc" target="_blank" rel="noopener noreferrer" aria-label="LOST IN THE LABYRINTH, listen on Spotify"><img data-src="/studio/assets/music/covers/lost-in-the-labyrinth.webp" alt="" width="480" height="480" decoding="async"><b>LOST IN THE LABYRINTH</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1zquRmWVOy12xBSkQUCmL7" target="_blank" rel="noopener noreferrer" aria-label="MCCLUMPHA PARK, listen on Spotify"><img data-src="/studio/assets/music/covers/mcclumpha-park.webp" alt="" width="480" height="480" decoding="async"><b>MCCLUMPHA PARK</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="MONICA&#x27;S DINER, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/monica-s-diner.webp" alt="" width="480" height="480" decoding="async"><b>MONICA&#x27;S DINER</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="MONOLITH, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/monolith.webp" alt="" width="480" height="480" decoding="async"><b>MONOLITH</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1fc97y48I5FVSTeUeaHu9W" target="_blank" rel="noopener noreferrer" aria-label="MOTOR CITY REAPER, listen on Spotify"><img data-src="/studio/assets/music/covers/motor-city-reaper.webp" alt="" width="480" height="480" decoding="async"><b>MOTOR CITY REAPER</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="OUT OF MY MIND, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/out-of-my-mind.webp" alt="" width="480" height="480" decoding="async"><b>OUT OF MY MIND</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="OVERLOAD, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/overload.webp" alt="" width="480" height="480" decoding="async"><b>OVERLOAD</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/1nfJG8Im4fKQMwJSH6fJrd" target="_blank" rel="noopener noreferrer" aria-label="ROBOT ROAD, listen on Spotify"><img data-src="/studio/assets/music/covers/robot-road.webp" alt="" width="480" height="480" decoding="async"><b>ROBOT ROAD</b><i>Listen on Spotify ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="STORM IS ALMOST OVER, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/storm-is-almost-over.webp" alt="" width="480" height="480" decoding="async"><b>STORM IS ALMOST OVER</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="THANK YOU, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/thank-you.webp" alt="" width="480" height="480" decoding="async"><b>THANK YOU</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="THE WALKMEN, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/the-walkmen.webp" alt="" width="480" height="480" decoding="async"><b>THE WALKMEN</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="TIMELESS, listen on Spotify (artist page)"><img data-src="/studio/assets/music/covers/timeless.webp" alt="" width="480" height="480" decoding="async"><b>TIMELESS</b><i>Listen on Spotify (artist page) ↗</i></a></li>
-      <li><a href="https://music.apple.com/us/album/the-hole/1807059533" target="_blank" rel="noopener noreferrer" aria-label="THE HOLE, 2024, listen on Apple Music"><img data-src="/studio/assets/music/covers/the-hole.webp" alt="" width="480" height="480" decoding="async"><b>THE HOLE</b><i>2024 · Listen on Apple Music ↗</i></a></li>
-      <li><a href="https://open.spotify.com/album/35ojurNmUYwxtAww2S3SIb" target="_blank" rel="noopener noreferrer" aria-label="FOREVER NEVER AFTER, 2025, listen on Spotify"><img data-src="/studio/assets/music/covers/forever-never-after.webp" alt="" width="480" height="480" decoding="async"><b>FOREVER NEVER AFTER</b><i>2025 · Listen on Spotify ↗</i></a></li>
-      <li><a href="https://music.apple.com/us/album/smpl-frks/1809618879" target="_blank" rel="noopener noreferrer" aria-label="SMPL FRKS, 2025, listen on Apple Music"><img data-src="/studio/assets/music/covers/smpl-frks.webp" alt="" width="480" height="480" decoding="async"><b>SMPL FRKS</b><i>2025 · Listen on Apple Music ↗</i></a></li>
-      <li><a href="https://music.apple.com/us/album/behind-the-willow/1816809609" target="_blank" rel="noopener noreferrer" aria-label="BEHIND THE WILLOW, 2025, listen on Apple Music"><img data-src="/studio/assets/music/covers/behind-the-willow.webp" alt="" width="480" height="480" decoding="async"><b>BEHIND THE WILLOW</b><i>2025 · Listen on Apple Music ↗</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/6P7XSGb2csLxuqE1OQwTi3" target="_blank" rel="noopener noreferrer" data-title="ARTACHE" data-sp="6P7XSGb2csLxuqE1OQwTi3" aria-label="ARTACHE. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/artache.webp" alt="" width="480" height="480" decoding="async"><b>ARTACHE</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/0sgIXTm3MdWFRKTnh5KQWC" target="_blank" rel="noopener noreferrer" data-title="AWAKE IN THE DREAM" data-sp="0sgIXTm3MdWFRKTnh5KQWC" aria-label="AWAKE IN THE DREAM. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/awake-in-the-dream.webp" alt="" width="480" height="480" decoding="async"><b>AWAKE IN THE DREAM</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/18pmkrSvYYpSkzPsMpZZoU" target="_blank" rel="noopener noreferrer" data-title="COMPUTER JAZZ" data-sp="18pmkrSvYYpSkzPsMpZZoU" aria-label="COMPUTER JAZZ. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/computer-jazz.webp" alt="" width="480" height="480" decoding="async"><b>COMPUTER JAZZ</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/3evzNRWBMlKgxlAxL4K9Hr" target="_blank" rel="noopener noreferrer" data-title="DOORS" data-sp="3evzNRWBMlKgxlAxL4K9Hr" aria-label="DOORS. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/doors.webp" alt="" width="480" height="480" decoding="async"><b>DOORS</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/079MYECZNpcwkR0xR3Geqb" target="_blank" rel="noopener noreferrer" data-title="ECHOS IN THE VEIL" data-sp="079MYECZNpcwkR0xR3Geqb" aria-label="ECHOS IN THE VEIL. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/echos-in-the-veil.webp" alt="" width="480" height="480" decoding="async"><b>ECHOS IN THE VEIL</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1ftVmPtlEDGg7uHdp3EnwA" target="_blank" rel="noopener noreferrer" data-title="EVERY STAR BURNING" data-sp="1ftVmPtlEDGg7uHdp3EnwA" aria-label="EVERY STAR BURNING. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/every-star-burning.webp" alt="" width="480" height="480" decoding="async"><b>EVERY STAR BURNING</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/7DRKx17yDXTL2Wohp3fcUM" target="_blank" rel="noopener noreferrer" data-title="GLASS FACE" data-sp="7DRKx17yDXTL2Wohp3fcUM" aria-label="GLASS FACE. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/glass-face.webp" alt="" width="480" height="480" decoding="async"><b>GLASS FACE</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1Xk0lbQtPn28UodkeUQqZn" target="_blank" rel="noopener noreferrer" data-title="HUMAN THOUGHTS" data-sp="1Xk0lbQtPn28UodkeUQqZn" aria-label="HUMAN THOUGHTS. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/human-thoughts.webp" alt="" width="480" height="480" decoding="async"><b>HUMAN THOUGHTS</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><button type="button" class="rec" data-title="KIDNAPPING THE REAPER" aria-label="KIDNAPPING THE REAPER. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/kidnapping-the-reaper.webp" alt="" width="480" height="480" decoding="async"><b>KIDNAPPING THE REAPER</b><i>Coming soon to Spotify</i></button></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1AVdlexeqEPjqseBBa7QRc" target="_blank" rel="noopener noreferrer" data-title="LOST IN THE LABYRINTH" data-sp="1AVdlexeqEPjqseBBa7QRc" aria-label="LOST IN THE LABYRINTH. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/lost-in-the-labyrinth.webp" alt="" width="480" height="480" decoding="async"><b>LOST IN THE LABYRINTH</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1zquRmWVOy12xBSkQUCmL7" target="_blank" rel="noopener noreferrer" data-title="MCCLUMPHA PARK" data-sp="1zquRmWVOy12xBSkQUCmL7" aria-label="MCCLUMPHA PARK. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/mcclumpha-park.webp" alt="" width="480" height="480" decoding="async"><b>MCCLUMPHA PARK</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><button type="button" class="rec" data-title="MONICA&#x27;S DINER" aria-label="MONICA&#x27;S DINER. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/monica-s-diner.webp" alt="" width="480" height="480" decoding="async"><b>MONICA&#x27;S DINER</b><i>Coming soon to Spotify</i></button></li>
+      <li><button type="button" class="rec" data-title="MONOLITH" aria-label="MONOLITH. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/monolith.webp" alt="" width="480" height="480" decoding="async"><b>MONOLITH</b><i>Coming soon to Spotify</i></button></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1fc97y48I5FVSTeUeaHu9W" target="_blank" rel="noopener noreferrer" data-title="MOTOR CITY REAPER" data-sp="1fc97y48I5FVSTeUeaHu9W" aria-label="MOTOR CITY REAPER. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/motor-city-reaper.webp" alt="" width="480" height="480" decoding="async"><b>MOTOR CITY REAPER</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><button type="button" class="rec" data-title="OUT OF MY MIND" aria-label="OUT OF MY MIND. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/out-of-my-mind.webp" alt="" width="480" height="480" decoding="async"><b>OUT OF MY MIND</b><i>Coming soon to Spotify</i></button></li>
+      <li><button type="button" class="rec" data-title="OVERLOAD" aria-label="OVERLOAD. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/overload.webp" alt="" width="480" height="480" decoding="async"><b>OVERLOAD</b><i>Coming soon to Spotify</i></button></li>
+      <li><a class="rec" href="https://open.spotify.com/album/1nfJG8Im4fKQMwJSH6fJrd" target="_blank" rel="noopener noreferrer" data-title="ROBOT ROAD" data-sp="1nfJG8Im4fKQMwJSH6fJrd" aria-label="ROBOT ROAD. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/robot-road.webp" alt="" width="480" height="480" decoding="async"><b>ROBOT ROAD</b><i>&#9654; Pull it out &amp; play</i></a></li>
+      <li><button type="button" class="rec" data-title="STORM IS ALMOST OVER" aria-label="STORM IS ALMOST OVER. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/storm-is-almost-over.webp" alt="" width="480" height="480" decoding="async"><b>STORM IS ALMOST OVER</b><i>Coming soon to Spotify</i></button></li>
+      <li><button type="button" class="rec" data-title="THANK YOU" aria-label="THANK YOU. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/thank-you.webp" alt="" width="480" height="480" decoding="async"><b>THANK YOU</b><i>Coming soon to Spotify</i></button></li>
+      <li><button type="button" class="rec" data-title="THE WALKMEN" aria-label="THE WALKMEN. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/the-walkmen.webp" alt="" width="480" height="480" decoding="async"><b>THE WALKMEN</b><i>Coming soon to Spotify</i></button></li>
+      <li><button type="button" class="rec" data-title="TIMELESS" aria-label="TIMELESS. Pull the record out. Spotify coming soon"><img data-src="/studio/assets/music/covers/timeless.webp" alt="" width="480" height="480" decoding="async"><b>TIMELESS</b><i>Coming soon to Spotify</i></button></li>
+      <li><a class="rec" href="https://music.apple.com/us/album/the-hole/1807059533" target="_blank" rel="noopener noreferrer" data-title="THE HOLE" data-am="https://music.apple.com/us/album/the-hole/1807059533" data-year="2024" aria-label="THE HOLE. Pull the record out. Spotify coming soon, on Apple Music now"><img data-src="/studio/assets/music/covers/the-hole.webp" alt="" width="480" height="480" decoding="async"><b>THE HOLE</b><i>2024 · Spotify coming soon</i></a></li>
+      <li><a class="rec" href="https://open.spotify.com/album/35ojurNmUYwxtAww2S3SIb" target="_blank" rel="noopener noreferrer" data-title="FOREVER NEVER AFTER" data-sp="35ojurNmUYwxtAww2S3SIb" data-year="2025" aria-label="FOREVER NEVER AFTER. Pull the record out and play a preview"><img data-src="/studio/assets/music/covers/forever-never-after.webp" alt="" width="480" height="480" decoding="async"><b>FOREVER NEVER AFTER</b><i>2025 · &#9654; Pull it out &amp; play</i></a></li>
+      <li><a class="rec" href="https://music.apple.com/us/album/smpl-frks/1809618879" target="_blank" rel="noopener noreferrer" data-title="SMPL FRKS" data-am="https://music.apple.com/us/album/smpl-frks/1809618879" data-year="2025" aria-label="SMPL FRKS. Pull the record out. Spotify coming soon, on Apple Music now"><img data-src="/studio/assets/music/covers/smpl-frks.webp" alt="" width="480" height="480" decoding="async"><b>SMPL FRKS</b><i>2025 · Spotify coming soon</i></a></li>
+      <li><a class="rec" href="https://music.apple.com/us/album/behind-the-willow/1816809609" target="_blank" rel="noopener noreferrer" data-title="BEHIND THE WILLOW" data-am="https://music.apple.com/us/album/behind-the-willow/1816809609" data-year="2025" aria-label="BEHIND THE WILLOW. Pull the record out. Spotify coming soon, on Apple Music now"><img data-src="/studio/assets/music/covers/behind-the-willow.webp" alt="" width="480" height="480" decoding="async"><b>BEHIND THE WILLOW</b><i>2025 · Spotify coming soon</i></a></li>
       </ul>
-    <p class="crate-hint" aria-hidden="true">Swipe to flip through · Esc to close</p>
+    <p class="crate-hint" aria-hidden="true">Tap a record to pull it out · swipe to flip through</p>
+  </div>
+
+  <div class="crate-stage" id="crate-stage" role="dialog" aria-modal="true" aria-labelledby="stage-title" hidden>
+    <div class="stage-bar">
+      <button type="button" class="stage-back"><span aria-hidden="true">&larr;</span> The crate</button>
+      <button type="button" class="stage-x" aria-label="Close the record crate">&times;</button>
+    </div>
+    <div class="stage-body">
+      <div class="pull" aria-hidden="true"><div class="vinyl"><div class="disc"><span class="vlabel"></span></div></div><img class="sleeve" alt="" width="480" height="480"></div>
+      <div class="deck">
+        <p class="eyebrow">Pulled from the crate</p>
+        <h3 class="stage-title" id="stage-title" tabindex="-1"></h3>
+        <p class="stage-meta"></p>
+        <div class="player" aria-live="polite"></div>
+        <p class="stage-note"></p>
+        <div class="stage-links"></div>
+        <div class="stage-nav"><button type="button" class="prev"><span aria-hidden="true">&larr;</span> Previous record</button><button type="button" class="next">Next record <span aria-hidden="true">&rarr;</span></button></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -908,8 +988,14 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   // Record crate: opened by the shelf sleeves, the Strat, nav "Music" and the list button
   const crate=document.getElementById('crate');
   if(crate){
-    const grid=crate.querySelector('.crate-grid'), items=[...grid.querySelectorAll('a')]; let opener=null;
-    const focusables=()=>[...crate.querySelectorAll('a[href],button')].filter(e=>e.offsetParent!==null);
+    const grid=crate.querySelector('.crate-grid'), items=[...grid.querySelectorAll('.rec')]; let opener=null;
+    const stage=document.getElementById('crate-stage'), pullEl=stage.querySelector('.pull'), sleeve=stage.querySelector('.sleeve'),
+      vlabel=stage.querySelector('.vlabel'), sTitle=stage.querySelector('.stage-title'), sMeta=stage.querySelector('.stage-meta'),
+      player=stage.querySelector('.player'), note=stage.querySelector('.stage-note'), sLinks=stage.querySelector('.stage-links'), deck=stage.querySelector('.deck');
+    const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur=-1, hideT=0, outT=0;
+    const focusables=()=>[...crate.querySelectorAll('a[href],button')].filter(e=>e.offsetParent!==null&&!e.closest('[inert]'));
+    const stageFocusables=()=>[...stage.querySelectorAll('a[href],button:not([disabled]),iframe')].filter(e=>e.offsetParent!==null);
     function open(i,from){
       opener=from||document.activeElement;
       crate.querySelectorAll('img[data-src]').forEach(im=>{im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src');});
@@ -919,12 +1005,89 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       else if(i>0) t.scrollIntoView({block:'center'});
       (i>0?t:crate.querySelector('.crate-x')).focus({preventScroll:true});
     }
-    function close(){crate.hidden=true;document.documentElement.classList.remove('crate-open');if(opener&&opener.focus)opener.focus({preventScroll:true});}
-    window.lanCrate={open,close};
-    document.addEventListener('click',e=>{
-      const a=e.target.closest('[data-crate],a[href="#music"]'); if(!a||crate.contains(a)) return;
+    function close(){
+      if(!stage.hidden) hideStage(true);
+      crate.hidden=true;document.documentElement.classList.remove('crate-open');if(opener&&opener.focus)opener.focus({preventScroll:true});
+    }
+    // ---- pull a record out of the crate and play a preview ----
+    function mk(tag,attrs,text){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;return e;}
+    function fill(i){
+      const el=items[i], title=el.dataset.title, sp=el.dataset.sp, am=el.dataset.am, year=el.dataset.year;
+      const img=el.querySelector('img'), cover=img.currentSrc||img.src||img.dataset.src;
+      sleeve.src=cover; vlabel.style.setProperty('--cover','url("'+cover+'")');
+      sTitle.textContent=title;
+      sMeta.textContent=[year,'LOVEANDNATE',(i+1)+' of '+items.length].filter(Boolean).join(' · ');
+      player.textContent=''; player.className='player'; sLinks.textContent='';
+      if(sp){
+        const ra=document.getElementById('lan-audio'); if(ra&&!ra.paused){const pb=document.getElementById('lan-play'); if(pb) pb.click();} // pause the room's own player so two sources don't overlap
+        const f=mk('iframe',{src:'https://open.spotify.com/embed/album/'+sp+'?utm_source=generator&theme=0',title:'Spotify player: '+title,width:'100%',height:'152',allow:'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',loading:'eager',referrerpolicy:'strict-origin-when-cross-origin'});
+        f.addEventListener('load',()=>player.classList.add('ready'));
+        player.appendChild(f);
+        note.hidden=false; note.textContent='Press play above for a preview. Sign in to Spotify there for full tracks.';
+        sLinks.appendChild(mk('a',{class:'sp-btn',href:'https://open.spotify.com/album/'+sp,target:'_blank',rel:'noopener noreferrer'},'Open in Spotify \u2197'));
+      }else{
+        player.classList.add('soon');
+        player.appendChild(mk('b',{},'Coming soon to Spotify'));
+        player.appendChild(mk('span',{},am?'This one is on Apple Music now.':'This record isn\u2019t on Spotify yet.'));
+        note.hidden=true;
+      }
+      if(am) sLinks.appendChild(mk('a',{href:am,target:'_blank',rel:'noopener noreferrer'},'Listen on Apple Music \u2197'));
+      deck.querySelectorAll(':scope>*').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation='';});
+    }
+    function pull(i,fromEl,swap){
+      i=(i+items.length)%items.length; cur=i;
+      clearTimeout(hideT); clearTimeout(outT);
+      const wasHidden=stage.hidden;
+      pullEl.classList.remove('out');
+      fill(i);
+      if(wasHidden){stage.hidden=false;crate.inert=true;void stage.offsetWidth;stage.classList.add('on');}
+      stageFocus(wasHidden||!swap);
+      const go=()=>pullEl.classList.add('out');
+      if(reduce()){go();return;}
+      const tile=items[i].querySelector('img'), a=tile.getBoundingClientRect(), b=sleeve.getBoundingClientRect();
+      if(!swap&&a.width>0&&b.width>0){
+        const dx=a.left+a.width/2-(b.left+b.width/2), dy=a.top+a.height/2-(b.top+b.height/2), k=a.width/b.width;
+        sleeve.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,boxShadow:'0 10px 18px rgba(0,0,0,.5)'},{transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'});
+      }else{
+        sleeve.animate([{transform:'translateY(36px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+      }
+      outT=setTimeout(go,60);
+    }
+    function stageFocus(first){ if(first) stage.querySelector('.stage-back').focus({preventScroll:true}); }
+    function hideStage(instant){
+      clearTimeout(hideT); clearTimeout(outT);
+      const done=()=>{stage.hidden=true;pullEl.classList.remove('out');player.textContent='';player.className='player';};
+      crate.inert=false; stage.classList.remove('on');
+      if(instant||reduce()) done(); else hideT=setTimeout(done,260);
+    }
+    function back(){
+      const i=cur; hideStage(false);
+      const t=items[i]; if(t){ if(matchMedia('(max-width:760px)').matches){grid.scrollLeft=t.parentElement.offsetLeft-(grid.clientWidth-t.parentElement.offsetWidth)/2;} else t.scrollIntoView({block:'nearest'}); t.focus({preventScroll:true}); }
+    }
+    stage.querySelector('.stage-back').addEventListener('click',back);
+    stage.querySelector('.stage-x').addEventListener('click',close);
+    stage.querySelector('.prev').addEventListener('click',()=>pull(cur-1,null,true));
+    stage.querySelector('.next').addEventListener('click',()=>pull(cur+1,null,true));
+    stage.addEventListener('click',e=>{if(e.target===stage||e.target.classList.contains('stage-body')||e.target===pullEl)back();});
+    stage.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();back();return;}
+      if(e.key==='Tab'){const f=stageFocusables(),fi=f[0],la=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===fi){e.preventDefault();la.focus();}
+        else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus();}}
+      if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('iframe')){e.preventDefault();pull(cur+(e.key==='ArrowRight'?1:-1),null,true);}
+    });
+    grid.addEventListener('click',e=>{
+      const r=e.target.closest('.rec'); if(!r) return;
       if(e.metaKey||e.ctrlKey||e.shiftKey) return;
-      e.preventDefault(); e.stopImmediatePropagation(); open(+(a.dataset.crate||0),a);
+      e.preventDefault(); pull(items.indexOf(r),r);
+    });
+    window.lanCrate={open,close,pull};
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('[data-crate],a[href="#music"]'); if(!a||crate.contains(a)||stage.contains(a)) return;
+      if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const idx=+(a.dataset.crate||0); open(idx,a);
+      if(a.classList.contains('hot-album')) pull(idx,items[idx]);
     },true);
     crate.querySelector('.crate-x').addEventListener('click',close);
     crate.addEventListener('click',e=>{if(e.target===crate)close();});
@@ -934,7 +1097,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
         if(e.shiftKey&&document.activeElement===fi){e.preventDefault();la.focus();}
         else if(!e.shiftKey&&document.activeElement===la){e.preventDefault();fi.focus();}}
       const k=items.indexOf(document.activeElement);
-      if(k>-1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=items[Math.max(0,Math.min(items.length-1,k+(e.key==='ArrowRight'?1:-1)))];n.focus();n.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+      if(k>-1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const n=items[Math.max(0,Math.min(items.length-1,k+(e.key==='ArrowRight'?1:-1)))];n.focus();n.scrollIntoView({block:'nearest',inline:'center',behavior:reduce()?'auto':'smooth'});}
     });
     if(location.hash==='#music') open(0);
   }
