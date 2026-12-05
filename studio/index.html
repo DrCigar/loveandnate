@@ -439,6 +439,50 @@ body{padding-bottom:8.5rem}
 .hot-guitar .tag{left:0;transform:translate(0,6px)}
 .hot-guitar:hover .tag,.hot-guitar:focus-visible .tag{transform:translate(0,0)}
 .shelf-tag .tag{left:auto;right:0;bottom:auto;top:2px;transform:none}
+
+/* WORLD RECORD plaque on the loft wall — wood frame, brass plate, no third-party marks */
+.hot-plaque{z-index:5;border-radius:2px;container-type:size;overflow:visible;min-width:44px;min-height:44px}
+.hot-plaque .plaque{position:absolute;inset:0;display:block;pointer-events:none;transform:rotate(-1.1deg);filter:drop-shadow(-7px 11px 16px rgba(0,0,0,.75))}
+.plaque-frame{position:relative;display:flex;width:100%;height:100%;padding:6.2%;background:
+  repeating-linear-gradient(110deg,rgba(255,210,150,.07) 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,rgba(255,214,160,.2),transparent 42%,rgba(0,0,0,.35)),
+  linear-gradient(180deg,#5a3c22 0%,#2c1a0e 45%,#160c08 100%);
+  box-shadow:inset 0 0 0 1px #4a351f,inset 0 0 0 2px #120c08,inset 0 1px 0 rgba(255,220,170,.28);border-radius:1px}
+.plaque-frame::before{content:"";position:absolute;inset:5%;border:1px solid rgba(212,175,80,.7);box-shadow:inset 0 0 0 1px rgba(60,40,12,.85);pointer-events:none}
+.plaque-plate{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8% 7% 7%;overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.32),transparent 22%,transparent 68%,rgba(255,200,90,.18)),
+    linear-gradient(165deg,#6a4e1e 0%,#b08a3c 22%,#e4cc84 48%,#c4a050 72%,#7a5a24 100%);
+  color:#2a1808;box-shadow:inset 0 0 0 1px rgba(80,54,16,.55),inset 0 2px 5px rgba(255,230,180,.28)}
+.plaque-plate span{display:block;max-width:100%;color:#241408;text-shadow:0 1px 0 rgba(255,230,190,.35)}
+.p-kicker{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:12.6cqw;letter-spacing:.12em;line-height:.95;text-transform:uppercase}
+.p-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:6.2cqw;line-height:1.12;margin-top:5%;letter-spacing:.01em}
+.p-rule{width:42%;height:1px;margin:5% 0 0;background:linear-gradient(90deg,transparent,#5a3c14 20%,#5a3c14 80%,transparent);text-shadow:none;overflow:hidden}
+.p-name{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:8.4cqw;letter-spacing:.18em;margin-top:4%;text-transform:uppercase}
+.p-date{font-family:'Cormorant Garamond',serif;font-size:6.8cqw;letter-spacing:.18em;margin-top:1.5%}
+@container (max-width: 92px){
+  .p-title{display:none}
+  .p-kicker{font-size:18cqw;letter-spacing:.1em}
+  .p-name{font-size:10cqw;margin-top:6%}
+  .p-date{font-size:8.2cqw}
+}
+
+@media (max-width:760px){
+  .hot-plaque .p-title,.hot-plaque .p-rule{display:none}
+  .hot-plaque .p-kicker{font-size:17cqw;letter-spacing:.1em}
+  .hot-plaque .p-name{font-size:7.1cqw;margin-top:7%;letter-spacing:.03em}
+  .hot-plaque .p-date{font-size:6.6cqw;letter-spacing:.06em}
+  .hot-plaque.tag-below .tag{top:100%;bottom:auto;padding:calc(.35rem + 6px) .5rem .35rem;transform:translate(-50%,0);opacity:1}
+  .hot-plaque.tag-below .tag::before{inset:6px 0 0}
+}
+
+.hot-plaque:hover,.hot-plaque:focus-visible{background:transparent;box-shadow:0 0 0 1px rgba(255,184,107,.9),0 0 32px 8px rgba(255,184,107,.42)}
+.hot-plaque:hover .plaque,.hot-plaque:focus-visible .plaque{filter:drop-shadow(-7px 11px 16px rgba(0,0,0,.75)) drop-shadow(0 0 16px rgba(255,184,107,.45))}
+.hot-plaque .tag{white-space:normal;width:max-content;max-width:16rem;text-align:center}
+.crate-hold{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.8rem;padding:.55rem .95rem;border:1px solid rgba(255,184,107,.42);background:linear-gradient(90deg,rgba(255,184,107,.1),rgba(255,184,107,.03));color:#f3d7ae;font-family:'Syncopate',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;line-height:1.45;max-width:100%}
+.crate-hold:hover,.crate-hold:focus-visible{border-color:rgba(255,184,107,.9);color:#fff;background:rgba(255,184,107,.14);outline:none}
+.crate-hold .ch-go{color:rgb(var(--glow));letter-spacing:.18em}
+@media(max-width:560px){.crate-hold{font-size:.52rem;letter-spacing:.12em;padding:.5rem .75rem}}
 /* record crate overlay */
 .crate{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:rgba(9,7,5,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;overflow:auto;overscroll-behavior:contain;padding:clamp(1rem,3vw,2.6rem) clamp(1rem,4vw,4rem) 2rem}
 .crate[hidden]{display:none}
@@ -614,6 +658,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
     <a class="hot hot-album is-music tag-below" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="20" style="left:87.422%;top:37.500%;width:7.812%;height:13.889%" aria-label="Music: TIMELESS. Open the record crate"><span class="tag" aria-hidden="true"><b>TIMELESS</b><i>Open the record crate</i></span></a>
     <div class="lava-glow" style="left:34.969%;top:51.856%;width:2.250%;height:10.844%" aria-hidden="true"></div><div class="lava-halo" style="left:29.331%;top:41.244%;width:13.525%;height:34.911%" aria-hidden="true"></div>
     <a class="hot hot-guitar is-music" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" data-crate="0" style="left:6.256%;top:15.600%;width:11.247%;height:49.403%" aria-label="Music: silver Stratocaster. Open the record crate"><span class="tag" aria-hidden="true"><b>Music</b><i>Silver Strat · open the record crate</i></span></a>
+    <a class="hot hot-plaque tag-below" href="/record" style="left:59.45%;top:13.1%;width:7.95%;height:16.9%" aria-label="WORLD RECORD. Most Full-Length Albums Released in 24 Hours by a Musical Act. LOVEANDNATE, 10.15.2026. Open the 24-hour record wall"><span class="plaque" aria-hidden="true"><span class="plaque-frame"><span class="plaque-plate"><span class="p-kicker">WORLD<br>RECORD</span><span class="p-title">Most Full-Length Albums Released in 24 Hours by a Musical Act</span><span class="p-rule"></span><span class="p-name">LOVEANDNATE</span><span class="p-date">10.15.2026</span></span></span></span><span class="tag" aria-hidden="true"><b>WORLD RECORD HOLDER</b><i>See the 24 hours</i></span></a>
     <a class="hot hot-helmet" href="/transmission" style="left:69.219%;top:58.178%;width:11.250%;height:21.544%" aria-label="The LOVEANDNATE helmet. Incoming transmission: open the origin story"><span class="tag" aria-hidden="true"><b>▚ INCOMING TRANSMISSION</b><i>signal source: unknown</i></span></a>
     <a class="hot hot-cans" href="/windows" style="left:59.119%;top:57.397%;width:5.512%;height:9.640%" aria-label="Windows: spray paint cans. Open the hand-painted windows gallery"><span class="tag" aria-hidden="true"><b>Windows</b><i>Spray cans · hand-painted windows</i></span></a>
     <a class="hot tag-below" id="windows" href="/windows" style="left:35.547%;top:6.554%;width:23.438%;height:34.669%" aria-label="Windows: Owl Window, hand-painted. Open the sold-out gallery"><span class="tag" aria-hidden="true"><b>Windows</b><i>Owl Window · sold-out gallery</i></span></a>
@@ -652,7 +697,8 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   </div>
   <div class="crate" id="crate" role="dialog" aria-modal="true" aria-labelledby="crate-h" hidden>
     <div class="crate-head">
-      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours</p></div>
+      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours</p>
+        <a class="crate-hold" href="/record"><span class="ch-mark">21 albums · 24 hours · WORLD RECORD HOLDER</span> <span class="ch-go">See the record →</span></a></div>
       <span class="streams"><span class="listen">Listen now</span>
         <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
         <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad4)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
