@@ -175,6 +175,38 @@ body{font-family:'VT323',ui-monospace,monospace;font-weight:400}
   .bg-media video{display:none!important}
   .bg-media img.poster{display:block!important}
 }
+
+/* ===== TEASER: DESCENT COUNTDOWN + GLIMPSES ===== */
+html{overflow-x:hidden}.hero{overflow:hidden}.glimpses{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+@media (max-width:400px){.back{right:.8rem;letter-spacing:.12em;font-size:.95rem}}
+.descent{position:relative;z-index:2;margin-top:2.2rem;text-align:center;opacity:0;animation:fade 4s 8s forwards;isolation:isolate}
+.d-label{font-family:'VT323',monospace;font-size:1.05rem;letter-spacing:.32em;color:#6f9a87;text-transform:uppercase;text-shadow:1px 0 rgba(255,0,60,.35),-1px 0 rgba(0,190,255,.35)}
+.d-count{display:flex;justify-content:center;gap:clamp(1rem,2.6vw,2rem);margin-top:.7rem;font-family:'VT323',monospace;color:#d5d0c4;text-shadow:2px 0 rgba(255,0,60,.35),-2px 0 rgba(0,190,255,.35),0 0 14px rgba(0,0,0,.9)}
+.d-count div{display:flex;flex-direction:column;align-items:center;min-width:2.6ch}
+.d-count b{font-weight:400;font-size:clamp(2.3rem,5.2vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.d-count small{font-size:.9rem;letter-spacing:.3em;color:#6d6b66;margin-top:.15rem;padding-left:.3em}
+.d-count .ds b{animation:tick 1s ease-out}
+@keyframes tick{0%{opacity:.25;transform:translateY(2px)}60%{opacity:1}100%{opacity:1;transform:none}}
+.d-note{margin-top:1rem;font-family:'VT323',monospace;font-size:1.05rem;letter-spacing:.3em;color:#66645e;text-transform:uppercase}
+.d-note::after{content:'';display:inline-block;width:.55em;height:1em;margin-left:.4em;vertical-align:-.12em;background:#66645e;animation:blink 1.1s steps(1) infinite}
+.rip{position:absolute;left:50%;top:50%;width:0;height:0;z-index:-1;pointer-events:none}
+.rip i{position:absolute;left:-210px;top:-210px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(160,205,190,.22);opacity:0;transform:scale(.15);animation:ripple 12s ease-out infinite}
+.rip i:nth-child(2){animation-delay:-4s}.rip i:nth-child(3){animation-delay:-8s}
+@keyframes ripple{0%{opacity:0;transform:scale(.15)}12%{opacity:.7}100%{opacity:0;transform:scale(1.6)}}
+.shaft{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse at 50% 42%,transparent 18%,#000 85%);mask-image:radial-gradient(ellipse at 50% 42%,transparent 18%,#000 85%)}
+.shaft i{position:absolute;left:50%;top:42%;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;border:1px solid rgba(143,208,181,.13);box-shadow:inset 0 0 40px 6px rgba(0,0,0,.5);opacity:0;transform:scale(var(--s,1));animation:fall 64s linear infinite;will-change:transform,opacity}
+.shaft i:nth-child(1){--s:.55;animation-delay:0s}.shaft i:nth-child(2){--s:.8;animation-delay:-9s}.shaft i:nth-child(3){--s:1.1;animation-delay:-18s}.shaft i:nth-child(4){--s:1.5;animation-delay:-27s}.shaft i:nth-child(5){--s:2;animation-delay:-36s}.shaft i:nth-child(6){--s:2.6;animation-delay:-45s}.shaft i:nth-child(7){--s:3.4;animation-delay:-54s}
+@keyframes fall{0%{opacity:0;transform:scale(.18)}18%{opacity:.9}100%{opacity:0;transform:scale(4)}}
+.shaft::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,.55) 0%,transparent 28%)}
+.gl{position:fixed;z-index:1;pointer-events:none;opacity:0;transition:opacity 3.2s ease;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mix-blend-mode:screen;contain:layout paint}
+.gl.on{opacity:.75}
+.gl.off{opacity:0;transition:opacity .35s ease-out}
+.gl.p{width:clamp(150px,16vw,250px);aspect-ratio:3/4}
+.gl.l{width:clamp(220px,25vw,400px);aspect-ratio:560/316}
+.gl video,.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.45) contrast(1.25) brightness(.8) blur(.6px)}
+.gl video{opacity:0;transition:opacity 1.2s}.gl video.pl{opacity:1}
+@media (max-width:560px){.gl.p{width:40vw}.gl.l{width:64vw}.d-label,.d-note{letter-spacing:.2em;font-size:.95rem}.d-count{gap:.9rem}.rip i{width:300px;height:300px;left:-150px;top:-150px}}
+@media (prefers-reduced-motion:reduce){.shaft i{opacity:.5;transform:scale(var(--s,1))}.shaft i:nth-child(n+5){display:none}.rip i{opacity:.4;transform:scale(.7)}.rip i:nth-child(n+2){display:none}.descent{opacity:1}.gl.on{opacity:.55}.d-note::after{display:none}}
 </style>
 </head>
 <body>
@@ -189,6 +221,8 @@ body{font-family:'VT323',ui-monospace,monospace;font-weight:400}
   </video>
 </div>
 <div class="bg-dim" aria-hidden="true"></div>
+<div class="shaft" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="glimpses" id="glimpses" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div><div class="track" aria-hidden="true"></div><canvas id="static" width="160" height="90" aria-hidden="true"></canvas><div class="crt" aria-hidden="true"></div>
 
 <div class="osd tl" aria-hidden="true">▶ PLAY</div><div class="osd tc" aria-hidden="true" id="tc">SP 00:00:00</div><div class="osd br" aria-hidden="true">OCT 2027</div>
@@ -218,6 +252,13 @@ body{font-family:'VT323',ui-monospace,monospace;font-weight:400}
   <h1 class="sr">WELL WELL WELL</h1>
   <div class="lw"><img class="logo" src="/wellwellwell/logo.webp" alt="" width="1500" height="590" fetchpriority="high"><img class="logo ch r" src="/wellwellwell/logo.webp" alt="" aria-hidden="true"><img class="logo ch c" src="/wellwellwell/logo.webp" alt="" aria-hidden="true"><img class="logo tear" src="/wellwellwell/logo.webp" alt="" aria-hidden="true"></div>
   <p class="release">Coming October 2027</p>
+  <div class="descent" id="descent">
+    <div class="rip" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="d-label" id="dlabel" aria-hidden="true">&#9656; Descent begins in</p>
+    <p class="sr" id="dsr">About 300 days until October 2027.</p>
+    <div class="d-count" id="dcount" aria-hidden="true"><div><b id="dd">000</b><small>DAYS</small></div><div><b id="dh">00</b><small>HRS</small></div><div><b id="dm">00</b><small>MIN</small></div><div class="ds"><b id="ds">00</b><small>SEC</small></div></div>
+    <p class="d-note" aria-hidden="true">Something is still falling</p>
+  </div>
   <div class="cue" aria-hidden="true"></div>
 </header>
 
@@ -278,6 +319,67 @@ const sb=document.querySelector('.sound'),au=document.getElementById('amb');au.v
 sb.onclick=()=>{if(au.paused){noise(350,.12);au.play();sb.textContent='SOUND ON';sb.setAttribute('aria-pressed','true')}else{au.pause();sb.textContent='SOUND OFF';sb.setAttribute('aria-pressed','false')}};
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== TEASER JS: slow countdown + fleeting glimpses ===== */
+(()=>{
+// Countdown target: Oct 1 2027 00:00 Pacific (PDT, UTC-7). No exact release day is known.
+const T=Date.UTC(2027,9,1,7,0,0),$=id=>document.getElementById(id);
+const dd=$('dd'),dh=$('dh'),dm=$('dm'),ds=$('ds'),box=$('dcount'),lab=$('dlabel'),sr=$('dsr');
+function render(){
+  let s=Math.floor((T-Date.now())/1000);
+  if(s<=0){box.innerHTML='<div><b>NOW</b></div>';lab.textContent='\u25B8 Descent';clearInterval(iv);return}
+  dd.textContent=String(Math.floor(s/86400)).padStart(3,'0');dh.textContent=pad(s/3600%24|0);dm.textContent=pad(s/60%60|0);ds.textContent=pad(s%60);
+  if(RM)ds.parentNode.style.display='none';
+  if(!sr._d||sr._d!==Math.floor(s/86400)){sr._d=Math.floor(s/86400);sr.textContent='About '+sr._d+' days until October 2027.'}
+}
+let iv;render();iv=setInterval(render,RM?30000:1000);
+// Glimpses
+const host=$('glimpses');if(!host)return;
+const CL=[['danny','p'],['sam','p'],['jar','l'],['well','l'],['elena','p'],['caterpillars','l'],['street','l'],['painting','l']];
+const still=RM||(navigator.connection&&navigator.connection.saveData);
+const coarse=matchMedia('(pointer:coarse)').matches||!matchMedia('(hover:hover)').matches;
+let bag=[],cur=null,lastSide=1,timers=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+function next(){bag.length||(bag=CL.slice().sort(()=>Math.random()-.5));return bag.pop()}
+function place(el,o){
+  const narrow=innerWidth<=560;lastSide*=-1;const left=lastSide<0;
+  const top=R(8,64);
+  el.style.top=top+'vh';
+  if(narrow){el.style[left?'left':'right']='-'+R(6,14)+'vw'}else{el.style[left?'left':'right']=R(-1,5)+'vw'}
+}
+function vanish(fast){
+  if(!cur)return;const g=cur;cur=null;g.el.classList.remove('on');g.el.classList.add('off');
+  setTimeout(()=>{g.v&&(g.v.pause(),g.v.removeAttribute('src'),g.v.load());g.el.remove()},fast?500:3400);
+  schedule(fast?R(9000,15000):R(6000,12000));
+}
+function show(){
+  if(document.hidden||cur||document.documentElement.classList.contains('lb-on')||document.querySelector('.lb.on')){return schedule(4000)}
+  const [n,o]=next();
+  const el=document.createElement('div');el.className='gl '+o;place(el);
+  const img=new Image();img.alt='';img.decoding='async';img.src='/wellwellwell/glimpse/'+n+'.webp';el.appendChild(img);
+  let v=null;
+  if(!still){v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.loop=false;v.src='/wellwellwell/glimpse/'+n+'.mp4';el.appendChild(v)}
+  host.appendChild(el);cur={el,v,y:scrollY,t:Date.now()};
+  const go=()=>{if(!cur||cur.el!==el||el.classList.contains('on'))return;void el.offsetWidth;el.classList.add('on');
+    if(v){v.playbackRate=.8;v.play().then(()=>v.classList.add('pl')).catch(()=>{})}
+    const life=still?R(5500,8000):coarse?3800:5200;
+    later(()=>{if(cur&&cur.el===el)vanish(false)},life+3000)};
+  // lazy: wait for the still to decode, then fade in
+  (img.decode?img.decode():Promise.resolve()).then(go,go);
+  if(v)v.addEventListener('ended',()=>{},{once:true});
+}
+function schedule(ms){later(show,ms)}
+// cursor approach: it vanishes when you look straight at it
+addEventListener('pointermove',e=>{
+  if(!cur||e.pointerType==='touch')return;
+  const r=cur.el.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom);
+  if(Math.hypot(dx,dy)<130)vanish(true);
+},{passive:true});
+// touch/scroll: scrolling away makes it vanish
+addEventListener('scroll',()=>{if(cur&&Math.abs(scrollY-cur.y)>innerHeight*.28)vanish(true)},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)vanish(true)});
+schedule(RM?9000:7500);
+})();
 </script>
 </body>
 </html>
