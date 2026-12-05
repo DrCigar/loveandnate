@@ -443,6 +443,9 @@ body{padding-bottom:8.5rem}
 .crate-grid b{display:block;margin-top:.7rem;font-family:'Syncopate',sans-serif;font-weight:400;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
 .crate-grid i{display:block;margin-top:.25rem;font-style:normal;font-size:.78rem;color:rgba(255,255,255,.6)}
 .crate-hint{display:none}
+.crate-rec{color:#fff;text-decoration:underline;text-decoration-color:rgba(var(--glow),.7);text-underline-offset:3px;white-space:nowrap}.crate-rec:hover,.crate-rec:focus-visible{color:rgb(var(--glow))}
+.room-list .rl-record{display:inline-block;text-decoration:none;margin-top:.4rem}
+@media(min-width:961px) and (max-width:1180px){nav .links{gap:.95rem}}
 html.crate-open{overflow:hidden}
 /* playable crate: pull a record, play a preview */
 .crate-grid .rec{display:block;width:100%;padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;text-align:left;text-decoration:none;border-radius:6px;outline:none;cursor:pointer}
@@ -605,6 +608,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       <a href="/wellwellwell">Movies</a>
       <a href="/smplfrks">NFTs</a>
       <a href="/windows">Windows</a>
+      <a href="/record">Record</a>
     </div>
     <div class="nav-streams">
       <a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
@@ -629,6 +633,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   <a href="/wellwellwell">Movies</a>
   <a href="/smplfrks">NFTs</a>
   <a href="/windows">Windows</a>
+  <a href="/record">Record</a>
 </div>
 
 <!-- Home hero: the studio room (Room A, Detroit loft). The previous hero + six tiles markup is in git at 059a352 (index.html, <header class="hero"> and <section class="panels">); its CSS is still below, unused. -->
@@ -696,7 +701,8 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       <span class="streams"><span class="listen">Listen now</span>
       <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
       <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad3)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
-      <button type="button" class="rl-crate" data-crate="0">Browse all 25 albums</button></div>
+      <button type="button" class="rl-crate" data-crate="0">Browse all 25 albums</button>
+      <a class="rl-crate rl-record" href="/record">Watch the 24 hours</a></div>
     <a href="https://www.amazon.com/Marvin-Stench-Zepp/dp/1540831094"><span class="n">02</span><b>Books</b><i>Marvin Stench</i></a>
     <a href="#innerpool"><span class="n">03</span><b>Apps</b><i>Innerpool, coming soon</i></a>
     <a href="/wellwellwell"><span class="n">04</span><b>Movies</b><i>WELL WELL WELL</i></a>
@@ -705,7 +711,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   </div>
   <div class="crate" id="crate" role="dialog" aria-modal="true" aria-labelledby="crate-h" hidden>
     <div class="crate-head">
-      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours</p></div>
+      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours · <a class="crate-rec" href="/record">Watch the 24 hours →</a></p></div>
       <span class="streams"><span class="listen">Listen now</span>
         <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
         <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad4)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
