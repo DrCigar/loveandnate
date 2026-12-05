@@ -25,9 +25,9 @@
 <meta name="twitter:image" content="https://loveandnate.io/origin/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/origin/img/figure-sketch.webp" type="image/webp">
+<link rel="preload" as="image" href="/origin/img/figure-skeleton.webp" type="image/webp">
 <style>
-:root{--bg:#050506;--ink:#eceae4;--mute:#8a8780;--accent:#c9ced6;--copper:#b56a3a;--panel:#0d0d10;--line:#1a1a1e;--paper:#e9e3d6;--graphite:#2b2622;--cyan:#78cdeb;--m:.5;--w:.8;--c:.3}
+:root{--bg:#050506;--ink:#eceae4;--mute:#8a8780;--accent:#c9ced6;--copper:#b56a3a;--panel:#0d0d10;--line:#1a1a1e;--paper:#e9e3d6;--graphite:#2b2622;--cyan:#78cdeb;--r:0;--c:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -56,7 +56,7 @@ nav .links a.is-active::after{transform:scaleX(1)}
 
 /* ---------- story ---------- */
 .story{position:relative;isolation:isolate}
-.stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:1;pointer-events:none;overflow:hidden}
+.stage{--r:0;--c:0;position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:1;pointer-events:none;overflow:hidden}
 .stage::before{content:"";position:absolute;inset:0;background:
   radial-gradient(ellipse 42% 55% at 72% 50%,rgba(181,106,58,.14),transparent 65%),
   radial-gradient(ellipse 40% 50% at 15% 80%,rgba(60,80,110,.13),transparent 60%)}
@@ -67,39 +67,31 @@ nav .links a.is-active::after{transform:scaleX(1)}
 .crowd .c5{left:52%;--h:50%}.crowd .c6{left:63%;--h:74%;transform:scaleX(-1)}.crowd .c7{left:76%;--h:48%}.crowd .c8{left:88%;--h:68%;transform:scaleX(-1)}
 .crowd::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,6,.6),transparent 65%)}
 .frame-wrap{position:absolute;right:clamp(1.5rem,6vw,6.5rem);top:50%;width:min(40vw,600px);transform:translateY(-46%)}
-.frame{position:relative;aspect-ratio:1/1.08;transform:rotate(calc(-1.6deg + var(--m)*2.2deg));filter:drop-shadow(0 30px 60px rgba(0,0,0,.65))}
-.half{position:absolute;inset:0;overflow:hidden}
-.hand{background:var(--paper);clip-path:inset(0 calc(var(--m)*100%) 0 0)}
-.hand::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hand::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,90,50,.28));}
-.mach{background:#070a0f;clip-path:inset(0 0 0 calc((1 - var(--m))*100%))}
-.mach::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,205,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,205,235,.07) 1px,transparent 1px);background-size:34px 34px;opacity:calc(.25 + var(--w)*.75)}
-.mach::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(120,205,235,.12),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-.fig{position:absolute;left:-8%;top:3%;width:116%;height:auto;max-width:none;display:block}
-.hand .fig{mix-blend-mode:multiply}
-.hand .fig.boil{animation:boil .66s steps(1) infinite}
-@keyframes boil{0%{filter:url(#w1)}33.3%{filter:url(#w2)}66.6%{filter:url(#w3)}}
-.mach .fig.render{opacity:calc(.15 + var(--m)*1.7);filter:saturate(1.15)}
-.mach .fig.wire{opacity:var(--w);filter:drop-shadow(0 0 6px rgba(120,205,235,.9))}
-.code{position:absolute;inset:-2% 0 0 4%;font:500 .62rem/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgba(120,205,235,.55);white-space:pre;opacity:calc(var(--w)*.9);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent)}
+.frame{position:relative;aspect-ratio:1/1.08;transform:rotate(calc(-1.6deg + var(--r)*1.6deg));filter:drop-shadow(0 30px 60px rgba(0,0,0,.65))}
+/* human to machine: the skeleton sits in the exact pose; the robot is revealed over it by a scan line that travels head to toe with the scroll */
+.fx{position:absolute;inset:2% -4% 0;opacity:calc(var(--r)*.9);-webkit-mask-image:radial-gradient(ellipse 62% 58% at 55% 48%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 62% 58% at 55% 48%,#000 20%,transparent 78%)}
+.fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,205,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,205,235,.09) 1px,transparent 1px);background-size:34px 34px}
+.lay{position:absolute;left:-8%;top:3%;width:116%;aspect-ratio:900/893}
+.lay img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.lay.skel img{filter:drop-shadow(0 0 9px rgba(120,205,235,.5));opacity:calc(1 - var(--r)*.4)}
+.lay.wire{clip-path:inset(0 0 calc((1 - min(1,var(--r) + .12))*100%) 0);opacity:min(1,calc(var(--r)*24))}
+.lay.wire img{filter:drop-shadow(0 0 6px rgba(120,205,235,.9))}
+.lay.robot{clip-path:inset(0 0 calc((1 - var(--r))*100%) 0)}
+.lay.robot img{filter:saturate(1.12)}
+.scan{position:absolute;left:-6%;right:-6%;top:calc(var(--r)*100%);height:2px;margin-top:-1px;opacity:min(1,calc(var(--r)*30),calc((1 - var(--r))*30));background:linear-gradient(90deg,transparent,var(--cyan) 14%,#fff 50%,var(--copper) 86%,transparent);box-shadow:0 0 14px 2px rgba(120,205,235,.55),0 0 30px 8px rgba(181,106,58,.25)}
+.scan::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3.2rem;background:linear-gradient(to top,rgba(120,205,235,.2),transparent)}
+.code{position:absolute;inset:0 0 0 4%;font:500 .62rem/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgba(120,205,235,.5);white-space:pre;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent)}
 .code .scroll{animation:codeup 38s linear infinite}
 .code b{font-weight:500;color:rgba(214,150,96,.8)}
 @keyframes codeup{to{transform:translateY(-50%)}}
-.seam{position:absolute;top:-2%;bottom:-2%;left:calc((1 - var(--m))*100%);width:2px;margin-left:-1px;opacity:min(1,calc(var(--m)*20));background:linear-gradient(to bottom,transparent,var(--copper) 18%,#fff 50%,var(--cyan) 82%,transparent);box-shadow:0 0 14px 2px rgba(181,106,58,.55),0 0 26px 6px rgba(120,205,235,.25)}
-.tape{position:absolute;width:5.2rem;height:1.5rem;background:rgba(220,205,170,.55);border:1px solid rgba(160,140,100,.35);z-index:3}
-.tape.t1{left:-1.4rem;top:1.1rem;transform:rotate(-38deg)}
-.tape.t2{right:-1.6rem;bottom:1.2rem;transform:rotate(-34deg);background:rgba(120,205,235,.2);border-color:rgba(120,205,235,.45)}
-.note{position:absolute;font-family:'Caveat',cursive;font-weight:600;font-size:clamp(1.15rem,2.1vw,1.9rem);line-height:1.05;color:var(--graphite);opacity:0;transition:opacity .5s ease;z-index:2;white-space:nowrap}
-.note svg{display:block;stroke:var(--graphite);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.stage[data-ch="1"] .n1,.stage[data-ch="2"] .n2,.stage[data-ch="3"] .n3,.stage[data-ch="4"] .n4,.stage[data-ch="5"] .n5,.stage[data-ch="6"] .n6{opacity:1}
-.n1{left:6%;top:6%;transform:rotate(-4deg)}
-.n2{left:5%;top:7%;transform:rotate(-3deg)}
-.n3{left:5%;top:6%;transform:rotate(-3deg)}
-.n4{left:5%;top:6%;transform:rotate(-3deg)}
-.n5{left:5%;top:6%;transform:rotate(-3deg)}
-.n6{left:5%;top:6%;transform:rotate(-3deg)}
-.n2 s{text-decoration-thickness:2px;text-decoration-color:#a33}
-.hud{position:absolute;right:5%;bottom:4%;z-index:2;font:500 .56rem/1.4 'Syncopate',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);text-align:right;opacity:calc(var(--m)*3);text-shadow:0 0 10px rgba(120,205,235,.6)}
+.note{position:absolute;font-family:'Caveat',cursive;font-weight:600;font-size:clamp(1.15rem,2.1vw,1.9rem);line-height:1.05;color:#d9dde3;text-shadow:0 0 14px rgba(5,5,6,.9);opacity:0;transition:opacity .5s ease;z-index:2;white-space:nowrap}
+.note svg{display:block;stroke:#d9dde3;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stage[data-ch="1"] .n1,.stage[data-ch="2"] .n2,.stage[data-ch="3"] .n3,.stage[data-ch="4"] .n4,.stage[data-ch="5"] .n5,.stage[data-ch="6"] .n6,.stage[data-ch="7"] .n7,.stage[data-ch="8"] .n8{opacity:1}
+.note{left:5%;top:6%;transform:rotate(-3deg)}
+.n3 s{text-decoration-thickness:2px;text-decoration-color:#d4574e}
+.hud{position:absolute;z-index:2;font:500 .56rem/1.4 'Syncopate',sans-serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 10px rgba(120,205,235,.6)}
+.hud.h{left:3%;bottom:4%;color:#c9ced6;opacity:calc(1 - var(--r)*4)}
+.hud.m{right:5%;bottom:4%;text-align:right;color:var(--cyan);opacity:calc(var(--r)*3 - 1.4)}
 .stamp{position:absolute;left:0;right:0;top:calc(100% + 1.1rem);text-align:center;font-family:'Syncopate',sans-serif;font-size:clamp(.8rem,1.6vw,1.15rem);letter-spacing:.3em;color:var(--copper);text-shadow:0 0 18px rgba(181,106,58,.45)}
 .stamp span{color:var(--ink)}
 
@@ -117,6 +109,8 @@ h2 em{font-style:italic;color:var(--accent)}
 .rules{margin-top:1.4rem;list-style:none;font-family:'Syncopate',sans-serif;font-size:clamp(.7rem,1.3vw,.9rem);letter-spacing:.2em;text-transform:uppercase;line-height:2.1;color:var(--ink)}
 .rules li::before{content:"✕";color:var(--copper);margin-right:.8rem}
 .kg{margin-top:1.6rem;font-family:'Syncopate',sans-serif;font-size:.62rem;letter-spacing:.3em;color:var(--copper);text-transform:uppercase}
+.olink{border-bottom:1px solid rgba(181,106,58,.5);padding-bottom:.2rem;transition:color .2s,border-color .2s}
+.olink:hover,.olink:focus-visible{color:#fff;border-color:#fff}
 .cue{margin-top:2.2rem;display:inline-flex;align-items:center;gap:.7rem;font-family:'Syncopate',sans-serif;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 .cue i{display:block;width:1px;height:2.2rem;background:linear-gradient(var(--copper),transparent);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
@@ -182,7 +176,7 @@ footer a:hover{color:var(--accent)}
 @media(max-width:760px){
   nav .nav-streams{display:none}
   nav .nav-lockup{max-width:calc(100vw - 6rem)}
-  .fig{left:-4%;top:7%;width:106%}
+  .lay{left:-4%;top:7%;width:106%}
 }
 @media(max-width:380px){
   .nav-streams{gap:.28rem}
@@ -204,11 +198,6 @@ footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="w1"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-  <filter id="w2"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-  <filter id="w3"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-</svg>
 <nav>
   <div class="nav-left">
     <a class="nav-lockup" href="/" aria-label="LOVEANDNATE — Art is life">
@@ -252,7 +241,7 @@ footer a:hover{color:var(--accent)}
 </div>
 
 <main class="story" id="story">
-  <div class="stage" id="stage" data-ch="6" aria-hidden="true">
+  <div class="stage" id="stage" data-ch="0" aria-hidden="true">
     <div class="grain"></div>
     <div class="crowd">
       <img class="c1" src="/origin/img/figure-wire.webp" alt=""><img class="c2" src="/origin/img/figure-wire.webp" alt=""><img class="c3" src="/origin/img/figure-wire.webp" alt=""><img class="c4" src="/origin/img/figure-wire.webp" alt="">
@@ -260,16 +249,7 @@ footer a:hover{color:var(--accent)}
     </div>
     <div class="frame-wrap">
       <div class="frame">
-        <div class="half hand">
-          <img class="fig boil" src="/origin/img/figure-sketch.webp" alt="" width="900" height="893" decoding="async">
-          <div class="note n1">born in Detroit<svg width="90" height="34" viewBox="0 0 90 34"><path d="M4 6 C30 2 52 12 70 26 M70 26 l-12 -2 M70 26 l-2 -12"/></svg></div>
-          <div class="note n2"><s>get it right</s><br>try again. again.</div>
-          <div class="note n3">hand<svg width="64" height="22" viewBox="0 0 64 22" style="display:inline-block;vertical-align:middle;margin:0 .2rem"><path d="M8 11h46M31 -2v26" transform="translate(0 0)"/></svg>code</div>
-          <div class="note n4">still here.<br>still hopeful.</div>
-          <div class="note n5">half human</div>
-          <div class="note n6">create.</div>
-        </div>
-        <div class="half mach">
+        <div class="fx">
           <div class="code"><div class="scroll"><span><b>const</b> art = hand + code;
 <b>while</b> (alive) create();
 <b>if</b> (everyone.cyborg) stayHuman();
@@ -289,14 +269,23 @@ footer a:hover{color:var(--accent)}
 <i>// keep ; going</i>
 <b>export</b> default creation;
 </span></div></div>
-          <img class="fig render" src="/origin/img/figure-render.webp" alt="" width="900" height="893" decoding="async">
-          <img class="fig wire" src="/origin/img/figure-wire.webp" alt="" width="900" height="893" decoding="async">
-          <div class="hud">half machine<br>10.15.26</div>
         </div>
-        <div class="seam"></div>
-        <span class="tape t1"></span><span class="tape t2"></span>
+        <div class="lay skel"><img src="/origin/img/figure-skeleton.webp" alt="" width="900" height="893" decoding="async"></div>
+        <div class="lay wire"><img src="/origin/img/figure-wire.webp" alt="" width="900" height="893" decoding="async"></div>
+        <div class="lay robot"><img src="/origin/img/figure-render.webp" alt="" width="900" height="893" decoding="async"></div>
+        <div class="lay scanl" style="pointer-events:none"><div class="scan"></div></div>
+        <div class="note n1">born in Detroit<svg width="90" height="34" viewBox="0 0 90 34"><path d="M4 6 C30 2 52 12 70 26 M70 26 l-12 -2 M70 26 l-2 -12"/></svg></div>
+        <div class="note n2">published poet.<br>age 11.</div>
+        <div class="note n3"><s>get it right</s><br>try again. again.</div>
+        <div class="note n4">hand<svg width="64" height="22" viewBox="0 0 64 22" style="display:inline-block;vertical-align:middle;margin:0 .2rem"><path d="M8 11h46M31 -2v26"/></svg>code</div>
+        <div class="note n5">still here.<br>still hopeful.</div>
+        <div class="note n6">21 albums.<br>24 hours.</div>
+        <div class="note n7">half human</div>
+        <div class="note n8">create.</div>
+        <div class="hud h">human<br>10.15.86</div>
+        <div class="hud m">half machine<br>10.15.26</div>
       </div>
-      <div class="stamp">10.15.<span id="yr">26</span></div>
+      <div class="stamp">10.15.<span id="yr">86</span></div>
     </div>
   </div>
 
@@ -305,7 +294,7 @@ footer a:hover{color:var(--accent)}
       <div class="panel">
         <p class="eyebrow">The origin story</p>
         <h1 class="date" id="c0">10.15.86</h1>
-        <p class="deck">Detroit, Michigan. LOVEANDNATE was born.</p>
+        <p class="deck">Detroit, Michigan. Nathan Adam Rzeppa arrives. LOVEANDNATE begins.</p>
         <span class="cue"><i></i>Scroll</span>
       </div>
     </section>
@@ -314,46 +303,63 @@ footer a:hover{color:var(--accent)}
       <div class="panel">
         <p class="eyebrow">Chapter 01 · 10.15.86</p>
         <h2 id="c1">Born in <em>Detroit.</em></h2>
-        <p class="body">Day one: a human, a pencil line, and a city that doesn’t sit still. Everything after this is just what happened when he kept making things.</p>
+        <p class="body">Born Nathan Adam Rzeppa in the city that builds the future by hand. Day one: a human, a pencil line, a town that never sits still. Every legend starts small. This one started with a kid who would not stop making things.</p>
       </div>
     </section>
 
     <section class="chap" data-ch="2" aria-labelledby="c2">
       <div class="panel">
-        <p class="eyebrow">Chapter 02 · Trial and error</p>
-        <h2 id="c2">Every art form. <em>Every mistake.</em></h2>
-        <p class="body">Music. Books. Film. Paint. Software. Years of trying all of it, getting it wrong, and trying again. One art form was never enough.</p>
+        <p class="eyebrow">Chapter 02 · Age 11</p>
+        <h2 id="c2">A poet at <em>eleven.</em></h2>
+        <p class="body">A multimedia creator since youth, he was a <strong>published poet at 11</strong>. Words came first. Everything else followed, because one art form was never going to be enough.</p>
       </div>
     </section>
 
     <section class="chap" data-ch="3" aria-labelledby="c3">
       <div class="panel">
-        <p class="eyebrow">Chapter 03 · Hand meets code</p>
-        <h2 id="c3">Machine power. <em>Human creativity.</em></h2>
-        <p class="body">He started blending the two: tactile, hand-drawn art married to code. The pencil didn’t go away. It got a processor.</p>
+        <p class="eyebrow">Chapter 03 · Trial and error</p>
+        <h2 id="c3">Every art form. <em>Every mistake.</em></h2>
+        <p class="body">Music. Film. Paint. Software. He tried all of it, got it wrong, and went again. Then the work started landing: an <strong>award-winning app developer</strong>, and in 2016 he wrote, illustrated and self-published <strong>Marvin Stench</strong>, a critically acclaimed children’s book. Start to finish. Alone.</p>
       </div>
     </section>
 
     <section class="chap" data-ch="4" aria-labelledby="c4">
       <div class="panel">
-        <p class="eyebrow">Chapter 04 · The world</p>
-        <h2 id="c4">The last <em>hopeful</em> human.</h2>
-        <p class="body">In this story, everyone else went full cyborg, or became the worst parts of humanity. LAN is the one still standing there with a helmet, an N on it, and hope.</p>
+        <p class="eyebrow">Chapter 04 · Hand meets code</p>
+        <h2 id="c4">Machine power. <em>Human creativity.</em></h2>
+        <p class="body">Tactile, hand-drawn art married to code. The pencil didn’t go away. It got a processor. In 2023 he launched <strong>SMPL FRKS</strong>, an NFT collection that expands the universe of his kids’ books, with exclusive IRL perks for holders. Then back to the brush: hand-painted <strong>WINDOWS</strong>, every one <strong>SOLD OUT</strong>.</p>
       </div>
     </section>
 
     <section class="chap" data-ch="5" aria-labelledby="c5">
       <div class="panel">
-        <p class="eyebrow">Chapter 05 · 10.15.26</p>
-        <h2 id="c5">Half <em>machine.</em></h2>
-        <p class="body">Forty years in, he’s half human, half machine: a robot in a suit, black helmet, N up front. Hand on one side. Code on the other. Still making.</p>
+        <p class="eyebrow">Chapter 05 · The world</p>
+        <h2 id="c5">The last <em>hopeful</em> human.</h2>
+        <p class="body">In this story, everyone else went full cyborg, or became the worst parts of humanity. LAN is the one still standing there with a helmet, an N on it, and hope.</p>
       </div>
     </section>
 
     <section class="chap" data-ch="6" aria-labelledby="c6">
       <div class="panel">
-        <p class="eyebrow">Chapter 06 · Why</p>
-        <h2 id="c6">Creation is the <em>purpose.</em></h2>
+        <p class="eyebrow">Chapter 06 · 10.15.26</p>
+        <h2 id="c6">21 albums. <em>24 hours.</em></h2>
+        <p class="body">On his 40th birthday, 10.15.26, he put out 21 albums in a single day. <strong>WORLD RECORD HOLDER</strong> for most albums released in 24 hours. Forty years of trial and error, shipped in one turn of the Earth.</p>
+        <p class="kg"><a class="olink" href="/record">Watch the 24 hours &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="chap" data-ch="7" aria-labelledby="c7">
+      <div class="panel">
+        <p class="eyebrow">Chapter 07 · Forty years in</p>
+        <h2 id="c7">Half <em>machine.</em></h2>
+        <p class="body">The skeleton’s still in there, under the suit. A robot in black, helmet on, N up front. Hand on one side. Code on the other. Still making.</p>
+      </div>
+    </section>
+
+    <section class="chap" data-ch="8" aria-labelledby="c8">
+      <div class="panel">
+        <p class="eyebrow">Chapter 08 · Why</p>
+        <h2 id="c8">Creation is the <em>purpose.</em></h2>
         <p class="body">Of life itself, both the physical and the creative. And he does it his way:</p>
         <ul class="rules"><li>No management</li><li>No label</li><li>No rules</li></ul>
         <p class="kg">Keep ; Going</p>
@@ -393,7 +399,7 @@ footer a:hover{color:var(--accent)}
 
   var stage=document.getElementById('stage'),yr=document.getElementById('yr');
   var secs=[].slice.call(document.querySelectorAll('.chap'));
-  var M=[0,0,.12,.26,.26,.5,.5], W=[0,0,.22,.6,.5,.85,.85], C=[0,0,0,0,1,.3,.3];
+  var R=[0,0,.08,.2,.38,.55,.8,1,1], C=[0,0,0,0,0,1,.3,.3,.3];
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
   function lerp(a,b,t){return a+(b-a)*t}
   function ss(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
@@ -401,14 +407,15 @@ footer a:hover{color:var(--accent)}
     var vh=window.innerHeight,line=vh*.55,i=0,k;
     for(k=0;k<secs.length;k++){if(secs[k].getBoundingClientRect().top<=line)i=k;}
     var r=secs[i].getBoundingClientRect(),frac=Math.max(0,Math.min(1,(line-r.top)/r.height));
-    var f=ss((frac-.6)/.4); if(i>=secs.length-1)f=0;
+    var f=ss((frac-.15)/.85); if(i>=secs.length-1)f=0;
     if(rm.matches)f=f>.5?1:0;
     var idx=i+f,j=Math.min(i+1,secs.length-1);
-    var m=lerp(M[i],M[j],f),w=lerp(W[i],W[j],f),c=lerp(C[i],C[j],f);
-    var s=stage.style;s.setProperty('--m',m.toFixed(3));s.setProperty('--w',w.toFixed(3));s.setProperty('--c',c.toFixed(3));
-    stage.setAttribute('data-ch',Math.round(idx));
-    var u=Math.max(0,Math.min(1,(idx-1)/4)),y=Math.round(86+40*u)%100;
-    if(rm.matches){y=idx<2?86:(idx>=5?26:null);}
+    var rr=lerp(R[i],R[j],f),c=lerp(C[i],C[j],f);
+    if(rm.matches)rr=(R[i+(f?1:0)]>=.75)?1:0;
+    var s=stage.style;s.setProperty('--r',rr.toFixed(4));s.setProperty('--c',c.toFixed(3));
+    stage.setAttribute('data-ch',i+(f>.75?1:0));
+    var u=Math.max(0,Math.min(1,(idx-1)/5)),y=Math.round(86+40*u)%100;
+    if(rm.matches){y=idx<2?86:(idx>=5.5?26:null);}
     yr.textContent=y===null?'··':(y<10?'0'+y:y);
   }
   var ticking=false;
