@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LOVEANDNATE — Transmission</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A recovered transmission. Origin log for LOVEANDNATE.">
+<meta name="description" content="A recovered transmission. The LOVEANDNATE origin story: Detroit, 10.15.86 to 10.15.26.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://loveandnate.io/transmission">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://loveandnate.io/transmission">
 <meta property="og:site_name" content="LOVEANDNATE">
 <meta property="og:title" content="LOVEANDNATE — Transmission">
-<meta property="og:description" content="A recovered transmission. Origin log for LOVEANDNATE.">
+<meta property="og:description" content="A recovered transmission. The LOVEANDNATE origin story: Detroit, 10.15.86 to 10.15.26.">
 <meta property="og:image" content="https://loveandnate.io/share/transmission.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:site" content="@loveandnate">
 <meta name="twitter:creator" content="@loveandnate">
 <meta name="twitter:title" content="LOVEANDNATE — Transmission">
-<meta name="twitter:description" content="A recovered transmission. Origin log for LOVEANDNATE.">
+<meta name="twitter:description" content="A recovered transmission. The LOVEANDNATE origin story: Detroit, 10.15.86 to 10.15.26.">
 <meta name="twitter:image" content="https://loveandnate.io/share/transmission.jpg?v=1">
 <meta name="twitter:image:alt" content="RECOVERED ORIGIN LOG // LOVEANDNATE — the LAN robot on a green terminal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,9 @@
   --panel:rgba(0,12,4,.72);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#000;color:var(--ink);width:100%;max-width:100%;overflow-x:hidden}
+html,body{background:#000;color:var(--ink);width:100%;max-width:100%}
+html{overflow-x:hidden}
+body{overflow-x:clip}
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
 body{
   font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -176,8 +178,7 @@ html.is-mid .cursor{display:inline-block;animation:none;opacity:1}
 html.is-live:not(.is-decoded):not(.is-mid):not(.is-static):not(.is-typing) .pkt{display:none}
 html.is-typing .pkt{display:none}
 html.is-typing .pkt.is-open{display:block}
-html.is-mid .pkt[data-pkt="04"],
-html.is-mid .pkt[data-pkt="05"]{display:none}
+html.is-mid .pkt:nth-of-type(n+7){display:none}
 html.is-mid .term,
 html.is-typing .term,
 html.is-live:not(.is-decoded):not(.is-static):not(.is-typing) .term{opacity:0;pointer-events:none;height:0;overflow:hidden;margin:0;padding:0;border:0}
@@ -196,13 +197,23 @@ html.is-typing .cursor{display:inline-block}
 html.is-mid .sig,html.is-typing .sig,html.is-live:not(.is-decoded):not(.is-static) .sig{display:none}
 
 
-.cols{display:block}
-.await{display:none;color:var(--dim);font-size:clamp(.72rem,2vw,.82rem);letter-spacing:.12em;margin:0 0 .8rem}
-html.is-mid .await{display:block}
+.await{display:none}
+.layout{display:block}
+.subject{position:sticky;top:0;z-index:6;margin:0 0 .8rem;padding:.55rem 0 .5rem;background:rgba(0,6,1,.97);border-bottom:1px solid var(--mute);text-align:center}
+.subject canvas{display:block;margin:0 auto;height:min(30svh,250px);width:auto;max-width:100%;aspect-ratio:900/893;filter:drop-shadow(0 0 16px rgba(0,255,65,.16))}
+.subject figcaption{display:flex;justify-content:space-between;gap:.8rem;margin:.3rem .2rem 0;font-size:clamp(.62rem,1.9vw,.72rem);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.subject figcaption b{color:var(--ink);font-weight:500}
+.subject figcaption .m{color:var(--warn)}
+.pkts{min-width:0}
+.pkt a.lnk{display:inline-block;margin-top:.15rem;padding:.2rem .55rem;border:1px solid var(--dim);letter-spacing:.12em;font-size:clamp(.7rem,2.1vw,.8rem);text-transform:uppercase;color:var(--ink);text-shadow:0 0 8px rgba(0,255,65,.4)}
+.pkt a.lnk:hover,.pkt a.lnk:focus-visible{background:var(--ink);color:#001806;text-shadow:none}
+.x{position:fixed;z-index:40;top:max(.6rem,env(safe-area-inset-top));right:max(.7rem,env(safe-area-inset-right));width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:rgba(0,10,3,.92);color:var(--ink);font-size:1.5rem;line-height:1;text-shadow:0 0 10px rgba(0,255,65,.6);cursor:pointer}
+.x:hover,.x:focus-visible{background:var(--ink);color:#001806;text-shadow:none}
+.hud{padding-right:3.6rem}
 @media (min-width:820px){
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 0;align-items:start}
-  .col[data-col="a"]{padding-right:1.5rem}
-  .col[data-col="b"]{padding-left:1.5rem;border-left:1px solid var(--mute)}
+  .layout{display:grid;grid-template-columns:minmax(17rem,25rem) minmax(0,1fr);gap:0 2.5rem;align-items:start}
+  .subject{top:1rem;margin:0;padding:.7rem .7rem .6rem;border:1px solid var(--mute);background:rgba(0,6,1,.6)}
+  .subject canvas{height:auto;width:100%}
   .pkt .meta{display:flex;flex-wrap:wrap;gap:.1rem 1.15rem}
   .pkt .meta div{display:flex;gap:.55rem;min-width:0}
 }
@@ -219,7 +230,7 @@ html.is-static #rain{opacity:.22}
 html.is-static .hud .blink{animation:none;opacity:1}
 
 @media (max-width:420px){
-  .hud{grid-template-columns:1fr;gap:.2rem}
+  .hud{grid-template-columns:1fr;gap:.2rem;padding-right:3.4rem}
   .hud-stat{text-align:left}
   .wrap{padding-left:.9rem;padding-right:.9rem}
   h1{letter-spacing:.1em;text-shadow:1px 0 var(--glitch-r),-1px 0 var(--glitch-c),0 0 10px rgba(0,255,65,.4)}
@@ -239,6 +250,7 @@ html.is-static .hud .blink{animation:none;opacity:1}
 <div class="tear" aria-hidden="true"></div>
 <div class="aberration" aria-hidden="true"></div>
 
+<a class="x" id="x" href="/" aria-label="Close transmission and return to the loft">&times;</a>
 <div class="wrap">
   <header class="hud" aria-label="Signal status">
     <div class="hud-id">LAN-NET // NODE <span class="hex">0x0N</span></div>
@@ -253,8 +265,13 @@ html.is-static .hud .blink{animation:none;opacity:1}
   <main id="log" tabindex="-1">
     <h1>Recovered origin log // LOVEANDNATE</h1>
 
-    <div class="cols">
-    <div class="col" data-col="a">
+    <div class="layout">
+    <figure class="subject" id="subject">
+      <canvas id="lan-fig" width="900" height="893" role="img" aria-label="The LAN character: a skeleton is scanned and becomes a robot in a suit with a black helmet and an N."></canvas>
+      <noscript><img src="/origin/img/figure-render.webp" alt="The LAN character: a robot in a suit with a black helmet and an N." width="900" height="893" style="max-height:30svh;width:auto;max-width:100%"></noscript>
+      <figcaption aria-hidden="true"><span><b>HUMAN</b> 10.15.86</span><span class="m" id="fig-r">MACHINE 00%</span></figcaption>
+    </figure>
+    <div class="pkts">
     <article class="pkt" data-pkt="01">
       <h2>// PKT 0x01 &nbsp; ORIGIN</h2>
       <dl class="meta">
@@ -264,37 +281,55 @@ html.is-static .hud .blink{animation:none;opacity:1}
         <div><dt>NODE STATUS</dt><dd>INDEPENDENT</dd></div>
       </dl>
       <p>A signal starts here. Not a brand. A birth.</p>
-      <p>Subject entered the world on 10.15.86, in Detroit, Michigan. Later the node would call itself LOVEANDNATE.</p>
-      <p>An independent frequency. No management. No label. No rules.</p>
+      <p>Subject: Nathan Adam Rzeppa. Born 10.15.86, Detroit, Michigan. Later the node would call itself LOVEANDNATE.</p>
+      <p>Day one: a human, a pencil line, a town that never sits still. Every legend starts small.</p>
     </article>
 
     <article class="pkt" data-pkt="02">
-      <h2>// PKT 0x02 &nbsp; PRACTICE</h2>
+      <h2>// PKT 0x02 &nbsp; YOUTH</h2>
+      <dl class="meta">
+        <div><dt>MEDIUM</dt><dd>MULTIMEDIA</dd></div>
+        <div><dt>AGE 11</dt><dd>PUBLISHED POET</dd></div>
+      </dl>
+      <p>Multimedia creator since youth.</p>
+      <p>At 11: published poet. Words first. Everything else followed.</p>
+      <p>One art form was never going to be enough.</p>
+    </article>
+
+    <article class="pkt" data-pkt="03">
+      <h2>// PKT 0x03 &nbsp; TRIAL AND ERROR</h2>
       <dl class="meta">
         <div><dt>CHECKSUM</dt><dd>OK</dd></div>
         <div><dt>DEVOTION</dt><dd>EQUAL VOLTAGE</dd></div>
       </dl>
-      <p>Two loves, held at equal voltage: hand-drawn tactile art, and computer code.</p>
-      <p>He does not choose. He marries them. The union is the work.</p>
+      <p>Music. Film. Paint. Software. All of it attempted. Much of it wrong. Run again.</p>
+      <p>Then the work started landing: award-winning app developer.</p>
+      <p>2016: wrote, illustrated and self-published MARVIN STENCH, a critically acclaimed children’s book. Start to finish. Alone.</p>
     </article>
 
-    <article class="pkt" data-pkt="03">
-      <h2>// PKT 0x03 &nbsp; BECOMING</h2>
-      <dl class="meta">
-        <div><dt>DATESTAMP</dt><dd>10.15.26</dd></div>
-        <div><dt>MACHINE : HUMAN</dt><dd>1 : 1</dd></div>
-      </dl>
-      <p>Years of trial and error. Every art form. No exemption.</p>
-      <p>By 10.15.26 the subject is half machine — machine power blended with human creativity, at last.</p>
-      <p>Payload that day: twenty-one full-length albums, released in twenty-four hours.</p>
-      <p>Marker: WORLD RECORD HOLDER.</p>
-      <p>[ <span class="redact" title="payload damaged">REDACTED</span> ] further payload damaged.</p>
-    </article>
-    </div>
-    <div class="col" data-col="b">
-    <p class="await">DECRYPTING PACKETS <span class="hex">0x04–0x05</span></p>
     <article class="pkt" data-pkt="04">
-      <h2>// PKT 0x04 &nbsp; CHARACTER</h2>
+      <h2>// PKT 0x04 &nbsp; PRACTICE</h2>
+      <dl class="meta">
+        <div><dt>INPUT A</dt><dd>HAND-DRAWN, TACTILE</dd></div>
+        <div><dt>INPUT B</dt><dd>CODE</dd></div>
+      </dl>
+      <p>Two loves, held at equal voltage: hand-drawn art and computer code.</p>
+      <p>He does not choose. He marries them. The pencil didn’t go away. It got a processor.</p>
+    </article>
+
+    <article class="pkt" data-pkt="05">
+      <h2>// PKT 0x05 &nbsp; EXPANSION</h2>
+      <dl class="meta">
+        <div><dt>2023</dt><dd>SMPL FRKS ONLINE</dd></div>
+        <div><dt>WINDOWS</dt><dd>ALL SOLD OUT</dd></div>
+      </dl>
+      <p>2023: launched SMPL FRKS, an NFT collection that expands the universe of his kids’ books. Holders receive exclusive IRL perks.</p>
+      <p>Then back to the brush: hand-painted WINDOWS. Every one SOLD OUT.</p>
+      <p><a class="lnk" href="/smplfrks">[ SMPL FRKS ]</a> <a class="lnk" href="/windows">[ WINDOWS ]</a></p>
+    </article>
+
+    <article class="pkt" data-pkt="06">
+      <h2>// PKT 0x06 &nbsp; CHARACTER</h2>
       <dl class="meta">
         <div><dt>HELMET MARK</dt><dd>N</dd></div>
         <div><dt>HOPE INDEX</dt><dd>ACTIVE</dd></div>
@@ -304,26 +339,54 @@ html.is-static .hud .blink{animation:none;opacity:1}
       <p>He is still here. He is still making.</p>
     </article>
 
-    <article class="pkt" data-pkt="05">
-      <h2>// PKT 0x05 &nbsp; PURPOSE</h2>
+    <article class="pkt" data-pkt="07">
+      <h2>// PKT 0x07 &nbsp; PAYLOAD</h2>
+      <dl class="meta">
+        <div><dt>DATESTAMP</dt><dd>10.15.26</dd></div>
+        <div><dt>EVENT</dt><dd>40TH BIRTHDAY</dd></div>
+        <div><dt>PAYLOAD</dt><dd>21 ALBUMS</dd></div>
+        <div><dt>WINDOW</dt><dd>24 HOURS</dd></div>
+      </dl>
+      <p>On his 40th birthday, 10.15.26: twenty-one albums released in twenty-four hours.</p>
+      <p>Marker: WORLD RECORD HOLDER, most albums released in 24 hours.</p>
+      <p>Forty years of trial and error, shipped in one turn of the Earth.</p>
+      <p><a class="lnk" href="/record">[ WATCH THE 24 HOURS &rarr; /record ]</a></p>
+      <p>[ <span class="redact" title="payload damaged">REDACTED</span> ] further payload damaged.</p>
+    </article>
+
+    <article class="pkt" data-pkt="08">
+      <h2>// PKT 0x08 &nbsp; BECOMING</h2>
+      <dl class="meta">
+        <div><dt>MACHINE : HUMAN</dt><dd>1 : 1</dd></div>
+        <div><dt>SKELETON</dt><dd>UNDER THE SUIT</dd></div>
+      </dl>
+      <p>Forty years in: half human, half machine. Machine power blended with human creativity, at last.</p>
+      <p>Hand on one side. Code on the other. Still making.</p>
+    </article>
+
+    <article class="pkt" data-pkt="09">
+      <h2>// PKT 0x09 &nbsp; PURPOSE</h2>
       <dl class="meta">
         <div><dt>PRIORITY</dt><dd>MAXIMUM</dd></div>
         <div><dt>BELIEF</dt><dd>INTACT</dd></div>
       </dl>
       <p>Belief, recovered intact:</p>
       <p>Creation is the purpose of life. In the physical sense, and in the creative sense. Both.</p>
+      <p>Operating mode: No management · No label · No rules.</p>
+      <p>KEEP ; GOING</p>
     </article>
 
-    <p class="sig">END OF RECOVERED LOG &nbsp;//&nbsp; CARRIER UNSTABLE &nbsp;//&nbsp; FRAGMENT 5/5</p>
+    </div>
+    </div>
+    <p class="sig">END OF RECOVERED LOG &nbsp;//&nbsp; CARRIER UNSTABLE &nbsp;//&nbsp; FRAGMENT 9/9</p>
     <a class="term" href="/">[ TERMINATE LINK ]</a>
-    </div>
-    </div>
   </main>
 </div>
 
 <noscript>
   <style>
     .skip,.boot,.beam,.cursor{display:none!important}
+    #lan-fig{display:none!important}
     .pkt,.term{display:block!important;opacity:1!important;height:auto!important;pointer-events:auto!important}
     #rain{opacity:.22}
   </style>
@@ -472,30 +535,29 @@ html.is-static .hud .blink{animation:none;opacity:1}
     }
   }
 
+  var MIDTXT='On his 40th birthday, 10.15.26: twenty-one albums released in twenty-four hou';
+  function midPara(){var p=document.querySelector('.pkt[data-pkt="07"]');return p?p.querySelector('p:not(.meta)'):null}
   function setMid(){
     clearAll();
     html.classList.remove('is-live');
     html.classList.add('is-mid');
     html.classList.remove('is-decoded','is-static');
-    var p3=document.querySelector('.pkt[data-pkt="03"]');
-    if(!p3||p3.dataset.clipped==='1') return;
-    p3.dataset.clipped='1';
-    var ps=p3.querySelectorAll('p:not(.meta)');
-    // Keep first paragraph, clip the becoming line mid-sentence, hide the rest.
-    if(ps[1]){
-      ps[1].textContent='By 10.15.26 the subject is half machine — machine power blended with human creativ';
-      var cur=document.createElement('span'); cur.className='cursor'; ps[1].appendChild(cur);
-    }
-    for(var i=2;i<ps.length;i++) ps[i].style.display='none';
+    var el=midPara();
+    if(!el||el.dataset.clipped==='1') return;
+    el.dataset.clipped='1'; el.dataset.full=el.textContent;
+    el.textContent=MIDTXT;
+    var cur=document.createElement('span'); cur.className='cursor'; el.appendChild(cur);
+    var ps=el.parentNode.querySelectorAll('p:not(.meta)');
+    for(var i=1;i<ps.length;i++) ps[i].style.display='none';
+    setTarget(5.6);
   }
 
   function restoreMid(){
-    var p3=document.querySelector('.pkt[data-pkt="03"]');
-    if(!p3||p3.dataset.clipped!=='1') return;
-    p3.dataset.clipped='0';
-    var ps=p3.querySelectorAll('p:not(.meta)');
-    if(ps[1]) ps[1].textContent='By 10.15.26 the subject is half machine — machine power blended with human creativity, at last.';
-    for(var i=2;i<ps.length;i++) ps[i].style.display='';
+    var el=midPara();
+    if(!el||el.dataset.clipped!=='1') return;
+    el.dataset.clipped='0'; el.textContent=el.dataset.full;
+    var ps=el.parentNode.querySelectorAll('p:not(.meta)');
+    for(var i=1;i<ps.length;i++) ps[i].style.display='';
   }
 
   function finish(){
@@ -504,6 +566,7 @@ html.is-static .hud .blink{animation:none;opacity:1}
     html.classList.remove('is-live','is-mid','is-typing');
     html.classList.add('is-decoded');
     skip.style.display='none';
+    mode='scroll'; stopFollow(); fromScroll();
     boot.setAttribute('aria-hidden','true');
   }
 
@@ -513,6 +576,7 @@ html.is-static .hud .blink{animation:none;opacity:1}
     html.classList.remove('is-live','is-mid','is-decoded','is-typing');
     html.classList.add('is-static');
     skip.style.display='none';
+    mode='scroll'; stopFollow(); fromScroll();
     cancelAnimationFrame(rainRaf);
     drawRain(false);
   }
@@ -521,10 +585,12 @@ html.is-static .hud .blink{animation:none;opacity:1}
     if(cancelled){finish();return}
     html.classList.add('is-typing');
     html.classList.remove('is-live');
+    mode='typing'; startFollow();
     var pkts=document.querySelectorAll('.pkt');
     for(var p=0;p<pkts.length;p++){
       if(cancelled){finish();return}
       var paras=[].slice.call(pkts[p].querySelectorAll('p:not(.meta)'));
+      if(mode==='typing') setTarget(p);
       var stored=paras.map(function(el){return {el:el, html:el.innerHTML, text:el.textContent}});
       paras.forEach(function(el){el.textContent=''});
       pkts[p].classList.add('is-open');
@@ -533,8 +599,9 @@ html.is-static .hud .blink{animation:none;opacity:1}
         if(stored[i].html.indexOf('redact')>=0){
           stored[i].el.innerHTML=stored[i].html;
         }else{
-          await typeText(stored[i].el, stored[i].text, 12);
+          await typeText(stored[i].el, stored[i].text, 9);
         }
+        if(mode==='typing') setTarget(p+(i+1)/stored.length);
         if(p===2 && i===1) glitchBurst();
         await new Promise(function(r){later(r,80)});
       }
@@ -558,7 +625,8 @@ html.is-static .hud .blink{animation:none;opacity:1}
   }
   skip.addEventListener('click',onSkip);
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'||e.key==='Enter'||e.key===' '){
+    if(e.key==='Escape'){ location.href='/'; return; }
+    if(e.key==='Enter'||e.key===' '){
       if(html.classList.contains('is-live')||html.classList.contains('is-mid')){
         if(e.key===' ') e.preventDefault();
         onSkip();
@@ -566,9 +634,87 @@ html.is-static .hud .blink{animation:none;opacity:1}
     }
   });
 
+  /* ---- LAN figure: ONE canvas. Skeleton first; the robot render is revealed over it by a scan line ---- */
+  var cvF=document.getElementById('lan-fig'), cxF=cvF.getContext('2d'), figR=document.getElementById('fig-r');
+  var imgS=new Image(), imgR=new Image(), loaded=0;
+  var RV=[0,.06,.16,.3,.42,.56,.72,1,1];   /* reveal amount at the start of each packet */
+  var pktEls=[].slice.call(document.querySelectorAll('.pkt'));
+  var mode='boot', peak=0, cur=0, tgt=0, rafF=0, userMoved=false, followT=0;
+  function lerpF(a,b,t){return a+(b-a)*t}
+  function revealAt(pos){
+    var n=RV.length, i=Math.max(0,Math.min(n-1,Math.floor(pos))), f=Math.max(0,Math.min(1,pos-i)), j=Math.min(n-1,i+1);
+    f=f*f*(3-2*f);
+    return lerpF(RV[i],RV[j],f);
+  }
+  function drawFig(p){
+    var W=cvF.width,H=cvF.height;
+    cxF.clearRect(0,0,W,H);
+    if(!loaded) return;
+    if(p<0.999){
+      cxF.save(); cxF.globalAlpha=1-p*.45; cxF.shadowColor='rgba(120,205,235,.55)'; cxF.shadowBlur=14;
+      cxF.drawImage(imgS,0,0,W,H); cxF.restore();
+    }
+    var y=Math.round(p*H);
+    if(y>0){
+      cxF.save(); cxF.beginPath(); cxF.rect(0,0,W,y); cxF.clip(); cxF.drawImage(imgR,0,0,W,H); cxF.restore();
+    }
+    if(p>0.004 && p<0.996){
+      var g=cxF.createLinearGradient(0,0,W,0);
+      g.addColorStop(0,'rgba(0,255,65,0)'); g.addColorStop(.5,'rgba(220,255,230,.95)'); g.addColorStop(1,'rgba(0,255,65,0)');
+      var tr=cxF.createLinearGradient(0,y-70,0,y); tr.addColorStop(0,'rgba(0,255,65,0)'); tr.addColorStop(1,'rgba(0,255,65,.22)');
+      cxF.fillStyle=tr; cxF.fillRect(0,y-70,W,70);
+      cxF.save(); cxF.shadowColor='#00ff41'; cxF.shadowBlur=18; cxF.fillStyle=g; cxF.fillRect(0,y-1,W,3); cxF.restore();
+    }
+    var pc=Math.round(p*100); figR.textContent='MACHINE '+(pc<10?'0'+pc:pc)+'%';
+  }
+  function frame(){
+    rafF=0;
+    var d=tgt-cur;
+    if(Math.abs(d)>.0015){cur+=d*.1; drawFig(cur); rafF=requestAnimationFrame(frame)}
+    else{cur=tgt; drawFig(cur)}
+  }
+  function setTarget(pos){
+    var r=revealAt(pos); if(r<peak) r=peak; peak=r; tgt=r;     /* the reveal never rolls back */
+    if(RM){cur=tgt=1; drawFig(1); return}
+    if(!rafF) rafF=requestAnimationFrame(frame);
+  }
+  function fromScroll(){
+    if(mode!=='scroll') return;
+    var line=window.innerHeight*.55, pos=0;
+    for(var i=0;i<pktEls.length;i++){
+      var r=pktEls[i].getBoundingClientRect();
+      if(r.height&&r.top<=line){pos=i+Math.max(0,Math.min(1,(line-r.top)/r.height))}
+    }
+    var last=pktEls[pktEls.length-1].getBoundingClientRect();
+    if(last.bottom<=window.innerHeight+4) pos=pktEls.length;
+    setTarget(pos);
+  }
+  window.addEventListener('scroll',function(){ if(mode==='scroll'){ if(!rafF) fromScroll(); else fromScroll(); } },{passive:true});
+  window.addEventListener('resize',function(){drawFig(cur)});
+  /* keep the newest typed line in view unless the reader takes over */
+  ['wheel','touchstart','touchmove'].forEach(function(ev){window.addEventListener(ev,function(){userMoved=true},{passive:true})});
+  function startFollow(){
+    if(RM||followT) return;
+    followT=setInterval(function(){
+      if(userMoved) return;
+      var op=document.querySelectorAll('.pkt.is-open'); if(!op.length) return;
+      var b=op[op.length-1].getBoundingClientRect().bottom, lim=window.innerHeight*.9;
+      if(b>lim) window.scrollBy(0,b-window.innerHeight*.8);
+    },220);
+  }
+  function stopFollow(){ if(followT){clearInterval(followT);followT=0} }
+  function figInit(){
+    if(RM){ drawFig(1); return }
+    drawFig(0);
+  }
+  imgS.onload=function(){loaded|=1; if(loaded===3){figInit(); drawFig(cur)}};
+  imgR.onload=function(){loaded|=2; if(loaded===3){figInit(); drawFig(cur)}};
+  imgS.src='/origin/img/figure-skeleton.webp'; imgR.src='/origin/img/figure-render.webp';
+  if(RM){ cur=tgt=peak=1 }
+
   // Public hook for screenshots / other pages
   window.__transmission={
-    finish:finish, mid:setMid, static:goStatic, play:play
+    finish:finish, mid:setMid, static:goStatic, play:play, setProgress:function(p){mode='manual';peak=0;cur=tgt=p;drawFig(p)}
   };
 
   if(RM || shot==='static'){goStatic()}
