@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<script>if(/[?&]transmission=1(&|$)/.test(location.search))location.replace("/transmission");</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LOVEANDNATE — Music, Books, Apps, Movies, NFTs &amp; Windows</title>
 <meta name="description" content="LOVEANDNATE is a creative studio by a self-taught artist: music, books, apps, film, NFTs, and painted windows. Six disciplines. One practice.">
 <link rel="canonical" href="https://loveandnate.io/">
@@ -437,6 +438,11 @@ body{padding-bottom:8.5rem}
 .hot-guitar .tag{left:0;transform:translate(0,6px)}
 .hot-guitar:hover .tag,.hot-guitar:focus-visible .tag{transform:translate(0,0)}
 .shelf-tag .tag{left:auto;right:0;bottom:auto;top:2px;transform:none}
+
+.crate-hold{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.8rem;padding:.55rem .95rem;border:1px solid rgba(255,184,107,.42);background:linear-gradient(90deg,rgba(255,184,107,.1),rgba(255,184,107,.03));color:#f3d7ae;font-family:'Syncopate',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;line-height:1.45;max-width:100%}
+.crate-hold:hover,.crate-hold:focus-visible{border-color:rgba(255,184,107,.9);color:#fff;background:rgba(255,184,107,.14);outline:none}
+.crate-hold .ch-go{color:rgb(var(--glow));letter-spacing:.18em}
+@media(max-width:560px){.crate-hold{font-size:.52rem;letter-spacing:.12em;padding:.5rem .75rem}}
 /* record crate overlay */
 .crate{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:rgba(9,7,5,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;overflow:auto;overscroll-behavior:contain;padding:clamp(1rem,3vw,2.6rem) clamp(1rem,4vw,4rem) 2rem}
 .crate[hidden]{display:none}
@@ -622,8 +628,6 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
       <a href="/wellwellwell">Movies</a>
       <a href="/smplfrks">NFTs</a>
       <a href="/windows">Windows</a>
-      <a href="/record">Record</a>
-      <a href="/origin">Origin</a>
     </div>
     <div class="nav-streams">
       <a href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
@@ -648,8 +652,6 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   <a href="/wellwellwell">Movies</a>
   <a href="/smplfrks">NFTs</a>
   <a href="/windows">Windows</a>
-  <a href="/record">Record</a>
-  <a href="/origin">Origin</a>
 </div>
 
 <!-- Home hero: the studio room (Room A, Detroit loft). The previous hero + six tiles markup is in git at 059a352 (index.html, <header class="hero"> and <section class="panels">); its CSS is still below, unused. -->
@@ -727,7 +729,8 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   </div>
   <div class="crate" id="crate" role="dialog" aria-modal="true" aria-labelledby="crate-h" hidden>
     <div class="crate-head">
-      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours · <a class="crate-rec" href="/record">Watch the 24 hours →</a></p></div>
+      <div><p class="eyebrow">Music</p><h2 id="crate-h">The record crate</h2><p class="crate-sub">25 albums · 21 of them released in 24 hours</p>
+        <a class="crate-hold" href="/record"><span class="ch-mark">21 albums · 24 hours · WORLD RECORD HOLDER</span> <span class="ch-go">See the record →</span></a></div>
       <span class="streams"><span class="listen">Listen now</span>
         <a class="sp" href="https://open.spotify.com/artist/48cIusfYn89O9pA7eVWTlr" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.3.18.42.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.96-.18-1.08-.66-.12-.48.18-.96.66-1.08 4.38-1.32 9.78-.66 13.5 1.62.36.18.6.78.12 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.48-1.02.66-1.56.36z"/></svg></a>
         <a class="am" href="https://music.apple.com/us/artist/loveandnate/1625477213" target="_blank" rel="noopener noreferrer" aria-label="LOVEANDNATE on Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am-grad4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB5C74"/><stop offset="1" stop-color="#FA233B"/></linearGradient></defs><path fill="url(#am-grad4)" d="M19.1 3.2c-.2-.1-.5 0-.6.1l-7.4 2.5c-.3.1-.5.4-.5.7v9.6c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9S6.7 21 8.7 21s3.6-1.3 3.6-2.9V9.3l6.2-2.1v6.4c-.5-.3-1.2-.5-1.9-.5-2 0-3.6 1.3-3.6 2.9s1.6 2.9 3.6 2.9 3.6-1.3 3.6-2.9V3.8c0-.3-.2-.5-.5-.6z"/></svg></a></span>
@@ -787,7 +790,7 @@ html.intro-on .intro.is-out{opacity:0;pointer-events:none}
   <div class="mascot"><img src="/studio/assets/space-character.webp" alt="LOVEANDNATE space character" width="400" height="397" loading="lazy"></div>
   <div>
     <h3>About</h3>
-    <p>Detroit-born and self-taught, I stopped separating my life from my art a long time ago. Art is Life, and I share mine openly, in seasons and chapters across music, books, apps, film and more. One art form was never enough. <span style="white-space:nowrap">Keep ; Going.</span> <a class="origin-link" href="/origin">Read the origin story →</a></p>
+    <p>Detroit-born and self-taught, I stopped separating my life from my art a long time ago. Art is Life, and I share mine openly, in seasons and chapters across music, books, apps, film and more. One art form was never enough. <span style="white-space:nowrap">Keep ; Going.</span> <a class="origin-link" href="/transmission">Read the origin story →</a></p>
   </div>
 </section>
 
