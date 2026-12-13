@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5120 1440" preserveAspectRatio="none">
+<defs>
+<filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="B" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="46"/></filter>
+<linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="800" y1="0" x2="2400" y2="1300"><stop offset="0" stop-color="#6e5a48" stop-opacity=".34"/><stop offset=".55" stop-color="#665444" stop-opacity=".16"/><stop offset="1" stop-color="#5a4a3c" stop-opacity="0"/></linearGradient>
+<linearGradient id="pane" gradientUnits="userSpaceOnUse" x1="1000" y1="100" x2="2200" y2="1000"><stop offset="0" stop-color="#867460" stop-opacity=".78"/><stop offset=".55" stop-color="#7c6c5e" stop-opacity=".62"/><stop offset="1" stop-color="#6e6054" stop-opacity=".14"/></linearGradient>
+</defs>
+<polygon points="700,-60 1850,-60 2650,1500 1350,1500" fill="url(#beam)" filter="url(#B)"/>
+<g filter="url(#b)" fill="url(#pane)"><polygon points="980.0,150 1230.0,150 1345.0,480 1095.0,480"/><polygon points="1264.0,150 1514.0,150 1629.0,480 1379.0,480"/><polygon points="1548.0,150 1798.0,150 1913.0,480 1663.0,480"/><polygon points="1106.8484848484848,514 1356.8484848484848,514 1471.8484848484848,844 1221.8484848484848,844"/><polygon points="1390.8484848484848,514 1640.8484848484848,514 1755.8484848484848,844 1505.8484848484848,844"/><polygon points="1674.8484848484848,514 1924.8484848484848,514 2039.8484848484848,844 1789.8484848484848,844"/></g>
+</svg>
